@@ -36,19 +36,19 @@ flowchart TD
 ## Chapters
 
 1. [Development Environment Setup
-](Chapter-1:-Development-Environment-Setup.md)
+](01_development_environment_setup_.md)
 2. [Playbook Execution Wrapper
-](Chapter-2:-Playbook-Execution-Wrapper.md)
+](02_playbook_execution_wrapper_.md)
 3. [Ansible Target Container
-](Chapter-3:-Ansible-Target-Containe.md)
+](03_ansible_target_container_.md)
 4. [Ansible Inventory
-](Chapter-4:-Ansible-Inventory.md)
+](04_ansible_inventory_.md)
 5. [Ansible Playbook
-](Chapter-5:-Ansible-Playbook.md)
+](05_ansible_playbook_.md)
 6. [Ansible Role
-](Chapter-6:-Ansible-Role.md)
+](06_ansible_role_.md)
 7. [Ansible Variables
-](Chapter-7:-Ansible-Variables.md)
+](07_ansible_variables_.md)
 
 ---
 
