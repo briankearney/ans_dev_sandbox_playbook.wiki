@@ -1,6 +1,6 @@
 # Chapter 6: Ansible Role
 
-In [Chapter 5: Ansible Playbook](05_ansible_playbook_.md), you learned that a playbook is like a recipe book, containing a series of instructions (plays and tasks) for Ansible to execute on your target machines. You might have noticed a special section in our `sample_playbook.yml` that looked like this:
+In [Chapter 5: Ansible Playbook](05_ansible_playbook_), you learned that a playbook is like a recipe book, containing a series of instructions (plays and tasks) for Ansible to execute on your target machines. You might have noticed a special section in our `sample_playbook.yml` that looked like this:
 
 ```yaml
   roles:
@@ -57,7 +57,7 @@ Ansible roles follow a specific directory structure. This standardization helps 
 
 ### 3. Consuming (Using) a Role in a Playbook
 
-To use an Ansible Role, you simply reference it in the `roles:` section of your [Ansible Playbook](05_ansible_playbook_.md). Ansible will then find the role (either locally or download it) and execute its main tasks.
+To use an Ansible Role, you simply reference it in the `roles:` section of your [Ansible Playbook](05_ansible_playbook_). Ansible will then find the role (either locally or download it) and execute its main tasks.
 
 *   **Analogy:** Your main castle blueprint (playbook) says: "At this spot, insert the 'Tower Kit' (role)." You don't need to know every single LEGO brick inside the Tower Kit; you just know to use the kit.
 *   **Why it's important:** This keeps your playbooks clean and focused on *what* roles to apply, rather than *how* each role works internally.
@@ -246,7 +246,7 @@ Ansible Roles are essential for creating organized, reusable, and maintainable a
 
 Now that we understand how to organize tasks into roles, let's look at how we can make our roles and playbooks flexible and dynamic using variables.
 
-[Next Chapter: Ansible Variables](07_ansible_variables_.md)
+[Next Chapter: Ansible Variables](07_ansible_variables_)
 
 ---
 

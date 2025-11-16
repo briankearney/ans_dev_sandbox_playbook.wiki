@@ -168,7 +168,7 @@ export ANSIBLE_VAULT_PASSWORD_FILE="$PLAYBOOK_PATH/vault-pw.txt"
 
 *   **Explanation:** `export` makes these variables available to any programs you run in your terminal session.
     *   `ANSIBLE_LOG_PATH=./ansible.log`: Tells Ansible to write its logs to a file named `ansible.log` right in the project's root folder. This file is ignored by Git, as seen in the `.gitignore` file, so it won't clutter your project's version history.
-    *   `ANSIBLE_ROLES_PATH=roles`: This is crucial! It tells Ansible, "When you need to find a [Ansible Role](06_ansible_role_.md), look inside the `roles` directory in this project." This is important because the `ansible-galaxy install` command (which we'll use later) puts downloaded roles into this `roles` folder.
+    *   `ANSIBLE_ROLES_PATH=roles`: This is crucial! It tells Ansible, "When you need to find a [Ansible Role](06_ansible_role_), look inside the `roles` directory in this project." This is important because the `ansible-galaxy install` command (which we'll use later) puts downloaded roles into this `roles` folder.
     *   `ANSIBLE_VAULT_PASSWORD_FILE`: If your project uses encrypted (vaulted) data, this tells Ansible where to find the password to decrypt it.
 
 #### 4. Managing the Virtual Environment (`.venv`)
@@ -225,7 +225,7 @@ You've successfully set up your Ansible development workbench! You now understan
 
 With your environment ready, you're prepared for the next step: understanding how to run your Ansible playbooks. In the next chapter, we'll look at another helper script that makes running playbooks even easier.
 
-[Next Chapter: Playbook Execution Wrapper](02_playbook_execution_wrapper_.md)
+[Next Chapter: Playbook Execution Wrapper](02_playbook_execution_wrapper_)
 
 ---
 

@@ -1,6 +1,6 @@
 # Chapter 5: Ansible Playbook
 
-In [Chapter 4: Ansible Inventory](04_ansible_inventory_.md), you learned about Ansible's "address book" – the inventory file that tells Ansible *who* (which machines) it can manage and *how* to connect to them. Now that Ansible knows *who* its targets are, the next logical question is: **What do we want Ansible to *do* on those machines?**
+In [Chapter 4: Ansible Inventory](04_ansible_inventory_), you learned about Ansible's "address book" – the inventory file that tells Ansible *who* (which machines) it can manage and *how* to connect to them. Now that Ansible knows *who* its targets are, the next logical question is: **What do we want Ansible to *do* on those machines?**
 
 Imagine you have a team of chefs (your Ansible controller) and a list of kitchens (your inventory hosts). You've told your chefs *where* to go. But what recipe should they cook? How many steps does it have? What ingredients do they need?
 
@@ -45,7 +45,7 @@ A playbook is made up of one or more **plays**. Each play has a specific goal an
       hosts: all
       # ... more instructions for this play ...
     ```
-    This play is named "Apply ans_dev_sandbox_role to localhost" and will run on `all` hosts defined in your [Ansible Inventory](04_ansible_inventory_.md).
+    This play is named "Apply ans_dev_sandbox_role to localhost" and will run on `all` hosts defined in your [Ansible Inventory](04_ansible_inventory_).
 
 ### 3. Tasks: The Individual Instructions
 
@@ -77,7 +77,7 @@ Ansible **modules** are small programs (like `ansible.builtin.debug`, `ansible.b
 Often, your automation logic can become complex, with many tasks, variables, and other components. **Roles** are a way to organize and reuse sets of Ansible content (like tasks, variables, and templates) in a structured way. A playbook can then simply "call" a role.
 
 *   **Analogy:** If a playbook is your main recipe, a role is like a pre-packaged ingredient or a sub-recipe that you just add in. Instead of writing "make the sauce" every time, you just say "add Italian_sauce_role."
-*   **Why it's important:** Roles make playbooks cleaner, more modular, and easier to share. We'll dive much deeper into roles in [Chapter 6: Ansible Role](06_ansible_role_.md).
+*   **Why it's important:** Roles make playbooks cleaner, more modular, and easier to share. We'll dive much deeper into roles in [Chapter 6: Ansible Role](06_ansible_role_).
 *   **Example from `sample_playbook.yml`:**
     ```yaml
     roles:
@@ -90,7 +90,7 @@ Often, your automation logic can become complex, with many tasks, variables, and
 **Variables** are placeholders for values that can change. Instead of hardcoding a server name or a software version directly into your tasks, you can use a variable.
 
 *   **Analogy:** In a recipe, if you say "add `{{ amount_of_sugar }}` cups of sugar," `amount_of_sugar` is a variable. You can change its value (e.g., `amount_of_sugar: 1`) without changing the recipe instructions themselves.
-*   **Why it's important:** Variables make your playbooks flexible and reusable. We'll explore variables in more detail in [Chapter 7: Ansible Variables](07_ansible_variables_.md).
+*   **Why it's important:** Variables make your playbooks flexible and reusable. We'll explore variables in more detail in [Chapter 7: Ansible Variables](07_ansible_variables_).
 *   **Example from `sample_playbook.yml`:**
     ```yaml
     vars:
@@ -104,7 +104,7 @@ Often, your automation logic can become complex, with many tasks, variables, and
 
 ## How to Use an Ansible Playbook
 
-In the `ans_dev_sandbox_playbook` project, running your playbook is handled conveniently by the `RUN_PLAYBOOK.bash` wrapper script, as you learned in [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_.md).
+In the `ans_dev_sandbox_playbook` project, running your playbook is handled conveniently by the `RUN_PLAYBOOK.bash` wrapper script, as you learned in [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_).
 
 The `RUN_PLAYBOOK.bash` script internally uses the `ansible-playbook` command to execute `playbooks/sample_playbook.yml` against your `inventory/main.yml`.
 
@@ -220,17 +220,17 @@ Let's break it down section by section:
     *   **Explanation:** This is the `name` of our first (and only) play in this playbook. It describes the overall purpose of this set of automation steps.
 
 3.  **`hosts: all`**:
-    *   **Explanation:** This specifies which hosts from our [Ansible Inventory](04_ansible_inventory_.md) this play should target. `all` means it will run on every host defined in `inventory/main.yml`, which includes both `localhost` and `ansible_target`.
+    *   **Explanation:** This specifies which hosts from our [Ansible Inventory](04_ansible_inventory_) this play should target. `all` means it will run on every host defined in `inventory/main.yml`, which includes both `localhost` and `ansible_target`.
 
 4.  **`gather_facts: false`**:
     *   **Explanation:** By default, Ansible tries to collect "facts" (information like operating system, network interfaces, etc.) from target machines at the start of each play. For our simple sandbox, we turn this off (`false`) to speed things up, as we don't need this information for our current tasks.
 
 5.  **`vars:`**:
-    *   **Explanation:** This block allows you to define [Ansible Variables](07_ansible_variables_.md) specifically for this play.
+    *   **Explanation:** This block allows you to define [Ansible Variables](07_ansible_variables_) specifically for this play.
     *   `sample_message: "Hello from sample playbook"`: Here, we define a variable named `sample_message` and give it a string value. This variable can then be used in tasks later in the play.
 
 6.  **`roles:`**:
-    *   **Explanation:** This section tells Ansible to include and execute all the tasks and other components defined within a specific [Ansible Role](06_ansible_role_.md).
+    *   **Explanation:** This section tells Ansible to include and execute all the tasks and other components defined within a specific [Ansible Role](06_ansible_role_).
     *   `- role: ans_dev_sandbox_role`: This line instructs Ansible to run the `ans_dev_sandbox_role`. The actual tasks that print "Hello from sample playbook" are defined *inside* this role, not directly in this playbook. This keeps the playbook clean and makes the role reusable.
 
 7.  **`post_tasks:`**:
@@ -248,7 +248,7 @@ You've learned that the Ansible Playbook is your project's "recipe book," provid
 
 This structure allows you to define complex automation in a clear, organized, and executable way. In the next chapter, we'll take a closer look at `Ansible Role`s, understanding how they package reusable automation logic that your playbooks can effortlessly consume.
 
-[Next Chapter: Ansible Role](06_ansible_role_.md)
+[Next Chapter: Ansible Role](06_ansible_role_)
 
 ---
 

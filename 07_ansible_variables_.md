@@ -1,6 +1,6 @@
 # Chapter 7: Ansible Variables
 
-In [Chapter 6: Ansible Role](06_ansible_role_.md), you learned how to organize your automation tasks into reusable `roles`. Roles are great for structuring your code, but what if you want to use the *same role* in different situations, but with slightly different settings or messages? For example, perhaps you want a different "welcome message" when deploying to a development environment versus a production environment.
+In [Chapter 6: Ansible Role](06_ansible_role_), you learned how to organize your automation tasks into reusable `roles`. Roles are great for structuring your code, but what if you want to use the *same role* in different situations, but with slightly different settings or messages? For example, perhaps you want a different "welcome message" when deploying to a development environment versus a production environment.
 
 Imagine you have a cookie recipe. The recipe itself (your Ansible playbook or role) is largely the same: mix flour, sugar, eggs. But what if you want to make chocolate chip cookies sometimes, and oatmeal raisin cookies other times? You don't want to rewrite the whole recipe! Instead, you'd have a **placeholder** in your recipe for "flavouring," and then you'd provide "chocolate chips" or "oatmeal and raisins" as the actual value for that placeholder.
 

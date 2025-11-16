@@ -1,6 +1,6 @@
 # Chapter 3: Ansible Target Container
 
-In [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_.md), you learned about `RUN_PLAYBOOK.bash` – your "start button" for running Ansible playbooks. We saw that this script performs many setup steps, including "Building container 'ansible_target'..." and "Running container 'ansible_target'...". But what exactly is this "container," and why do we need it?
+In [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_), you learned about `RUN_PLAYBOOK.bash` – your "start button" for running Ansible playbooks. We saw that this script performs many setup steps, including "Building container 'ansible_target'..." and "Running container 'ansible_target'...". But what exactly is this "container," and why do we need it?
 
 Imagine you want to try out a brand new recipe in your kitchen. Instead of making a mess directly on your pristine kitchen counter, wouldn't it be great to have a small, temporary, completely separate workstation? A place where you can spill ingredients, make mistakes, and then easily clean everything up or even just throw away the temporary station without affecting your main kitchen.
 
@@ -51,7 +51,7 @@ Just like you need a recipe to bake a cake, a container needs a **`containerfile
 
 ## How `RUN_PLAYBOOK.bash` Uses the Target Container
 
-You don't directly interact with the `containerfile` or manually launch the container. As discussed in [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_.md), the `RUN_PLAYBOOK.bash` script handles all of this for you!
+You don't directly interact with the `containerfile` or manually launch the container. As discussed in [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_), the `RUN_PLAYBOOK.bash` script handles all of this for you!
 
 When you run `./RUN_PLAYBOOK.bash`, it does these key steps related to the container:
 
@@ -168,7 +168,7 @@ CMD ["/usr/sbin/sshd", "-dD"]
 
 ### Diving into the Code: `inventory/main.yml`
 
-Now that we have a running container acting as our test server, how does Ansible know how to connect to it? This is defined in our [Ansible Inventory](04_ansible_inventory_.md) file, `inventory/main.yml`.
+Now that we have a running container acting as our test server, how does Ansible know how to connect to it? This is defined in our [Ansible Inventory](04_ansible_inventory_) file, `inventory/main.yml`.
 
 ```yaml
 # File: inventory/main.yml
@@ -206,7 +206,7 @@ The Ansible Target Container is a cornerstone of our `ans_dev_sandbox_playbook` 
 
 Now that you understand where your Ansible playbook will run, let's look at how Ansible keeps track of these target machines.
 
-[Next Chapter: Ansible Inventory](04_ansible_inventory_.md)
+[Next Chapter: Ansible Inventory](04_ansible_inventory_)
 
 ---
 

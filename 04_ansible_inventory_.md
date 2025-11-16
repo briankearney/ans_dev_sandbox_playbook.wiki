@@ -1,6 +1,6 @@
 # Chapter 4: Ansible Inventory
 
-In [Chapter 3: Ansible Target Container](03_ansible_target_container_.md), we learned about the `ansible_target` container – a safe, temporary test server for your Ansible playbooks. But how does Ansible know *which* servers it's supposed to manage? How does it know that `ansible_target` exists, where it is, and how to connect to it?
+In [Chapter 3: Ansible Target Container](03_ansible_target_container_), we learned about the `ansible_target` container – a safe, temporary test server for your Ansible playbooks. But how does Ansible know *which* servers it's supposed to manage? How does it know that `ansible_target` exists, where it is, and how to connect to it?
 
 Imagine you have an address book. When you want to send a letter, you look up the recipient's name, find their address, and then know where to send it. Ansible needs something similar! It needs its own "address book" that lists all the computers it can manage, along with special instructions for how to reach each one.
 
@@ -8,7 +8,7 @@ This "address book" for Ansible is called the **Ansible Inventory**.
 
 ## What Problem Does It Solve?
 
-When you write an [Ansible Playbook](05_ansible_playbook_.md), you want it to automate tasks on specific machines. The Ansible Inventory solves the crucial problem of telling Ansible:
+When you write an [Ansible Playbook](05_ansible_playbook_), you want it to automate tasks on specific machines. The Ansible Inventory solves the crucial problem of telling Ansible:
 
 1.  **Who are the targets?** Which servers, VMs, or containers should this playbook run against?
 2.  **Where are they?** What is their network address (IP or hostname)?
@@ -41,7 +41,7 @@ Each entry in the inventory represents a single host that Ansible can manage.
 
 #### `ansible_target`: The Test Container
 
-`ansible_target` is the name we've given to our temporary test container ([Ansible Target Container](03_ansible_target_container_.md)). This entry tells Ansible how to connect to that container.
+`ansible_target` is the name we've given to our temporary test container ([Ansible Target Container](03_ansible_target_container_)). This entry tells Ansible how to connect to that container.
 
 *   **Analogy:** This is like a friend's address in your address book, complete with specific instructions like "use their side entrance at port 2222."
 *   **Special settings:** For `ansible_target`, the inventory specifies details like its network address (`ansible_host`), the port to use (`ansible_port`), and the username (`ansible_user`) for the SSH connection.
@@ -53,7 +53,7 @@ Inventories can also organize hosts into **groups**. Groups allow you to apply t
 *   **Analogy:** In your address book, you might have groups like "Family," "Friends," or "Work Colleagues."
 *   **Why it's important:** Instead of saying "run this task on Server A, Server B, and Server C," you can simply say "run this task on the 'webservers' group." This makes your playbooks much cleaner and easier to manage.
 *   **`all` group:** A special, built-in group that always includes *all* hosts defined in your inventory.
-*   **`local` group:** In our `inventory/main.yml`, we define a custom group named `local` which contains both `localhost` and `ansible_target`. This allows our [Ansible Playbook](05_ansible_playbook_.md) to easily target both machines simultaneously.
+*   **`local` group:** In our `inventory/main.yml`, we define a custom group named `local` which contains both `localhost` and `ansible_target`. This allows our [Ansible Playbook](05_ansible_playbook_) to easily target both machines simultaneously.
 
 ### 4. Host Variables: Adding Details to Addresses
 
@@ -71,7 +71,7 @@ You can define **variables** for individual hosts or entire groups within your i
 
 In the `ans_dev_sandbox_playbook` project, using the Ansible Inventory is straightforward because `RUN_PLAYBOOK.bash` handles it for you!
 
-As seen in [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_.md), the `RUN_PLAYBOOK.bash` script includes the command to execute your playbook and explicitly tells Ansible which inventory file to use:
+As seen in [Chapter 2: Playbook Execution Wrapper](02_playbook_execution_wrapper_), the `RUN_PLAYBOOK.bash` script includes the command to execute your playbook and explicitly tells Ansible which inventory file to use:
 
 ```bash
 # From RUN_PLAYBOOK.bash
@@ -151,7 +151,7 @@ Let's break down the key parts of this inventory:
 4.  **`ansible_target:`**:
     *   **Explanation:** This entry defines our test container.
     *   `ansible_host: 127.0.0.1`: This tells Ansible to connect to the container using the IP address `127.0.0.1`, which refers to "this computer" (where the container is running).
-    *   `ansible_port: 2222`: This is crucial! As we learned in [Chapter 3: Ansible Target Container](03_ansible_target_container_.md), the `RUN_PLAYBOOK.bash` script maps port `2222` on your local machine to port `22` (the standard SSH port) inside the `ansible_target` container. So, Ansible connects to `localhost:2222` to reach the container.
+    *   `ansible_port: 2222`: This is crucial! As we learned in [Chapter 3: Ansible Target Container](03_ansible_target_container_), the `RUN_PLAYBOOK.bash` script maps port `2222` on your local machine to port `22` (the standard SSH port) inside the `ansible_target` container. So, Ansible connects to `localhost:2222` to reach the container.
     *   `ansible_python_interpreter: auto_silent`: Similar to `localhost`, this helps Ansible find Python inside the container quietly.
     *   `ansible_user: root`: Specifies that Ansible should log into the `ansible_target` container as the `root` user for administration.
 
@@ -160,7 +160,7 @@ Let's break down the key parts of this inventory:
 
 6.  **`local:` (under `children`)**:
     *   **Explanation:** This defines a custom group named `local`.
-    *   `hosts:`: Under this, we list the hosts that belong to the `local` group. In our case, both `localhost` and `ansible_target` are included. This means if an [Ansible Playbook](05_ansible_playbook_.md) targets `hosts: local`, it will run on both your machine and the container.
+    *   `hosts:`: Under this, we list the hosts that belong to the `local` group. In our case, both `localhost` and `ansible_target` are included. This means if an [Ansible Playbook](05_ansible_playbook_) targets `hosts: local`, it will run on both your machine and the container.
 
 ## Conclusion
 
@@ -168,7 +168,7 @@ The Ansible Inventory is your project's "address book," a fundamental component 
 
 Now that Ansible knows which machines to manage, let's look at the actual instructions it will carry out on those machines: the Ansible Playbook itself!
 
-[Next Chapter: Ansible Playbook](05_ansible_playbook_.md)
+[Next Chapter: Ansible Playbook](05_ansible_playbook_)
 
 ---
 

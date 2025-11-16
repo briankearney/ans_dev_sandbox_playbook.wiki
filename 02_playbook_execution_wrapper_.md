@@ -1,6 +1,6 @@
 # Chapter 2: Playbook Execution Wrapper
 
-In [Chapter 1: Development Environment Setup](01_development_environment_setup_.md), we learned how to prepare our Ansible "workbench" using `ACTIVATE_SANDBOX_ENV.bash`. Your environment is now ready with all the right tools. But how do we actually *start* building something with these tools? How do we run our Ansible code?
+In [Chapter 1: Development Environment Setup](01_development_environment_setup_), we learned how to prepare our Ansible "workbench" using `ACTIVATE_SANDBOX_ENV.bash`. Your environment is now ready with all the right tools. But how do we actually *start* building something with these tools? How do we run our Ansible code?
 
 Imagine you have all the parts for a model airplane neatly laid out, and your workbench is perfectly organized. Before you can "fly" it (or even test it), there are still many steps: you might need to assemble certain sections, connect wires, and then finally push a "test flight" button.
 
@@ -28,7 +28,7 @@ A "wrapper script" is a simple program (often written in Bash, like ours) that "
 
 Using the `RUN_PLAYBOOK.bash` script is designed to be very simple. It's a single command that gets your entire Ansible test environment up, runs your playbook, and then cleans up.
 
-**Prerequisite:** Make sure you've already sourced your development environment by running `source ACTIVATE_SANDBOX_ENV.bash` as explained in [Chapter 1: Development Environment Setup](01_development_environment_setup_.md).
+**Prerequisite:** Make sure you've already sourced your development environment by running `source ACTIVATE_SANDBOX_ENV.bash` as explained in [Chapter 1: Development Environment Setup](01_development_environment_setup_).
 
 1.  **Open your terminal.**
 2.  **Navigate to the project's root directory.** This is the main folder where you downloaded or cloned the `ans_dev_sandbox_playbook` project.
@@ -220,11 +220,11 @@ setup_ssh_keys() {
     *   It creates a hidden `ssh_keys` directory (which is safely ignored by Git).
     *   `ssh-keygen` generates a private key (`ansible_target`) and a public key (`ansible_target.pub`). The `-N ''` option means no password, which is convenient for a temporary sandbox.
     *   The public key is copied to `authorized_keys`. This file will be placed inside our target container, allowing Ansible to connect without needing a password.
-    *   `export ANSIBLE_PRIVATE_KEY_FILE`: This environment variable is critical. It tells Ansible *which* private key to use for authentication when connecting to hosts defined in our [Ansible Inventory](04_ansible_inventory_.md).
+    *   `export ANSIBLE_PRIVATE_KEY_FILE`: This environment variable is critical. It tells Ansible *which* private key to use for authentication when connecting to hosts defined in our [Ansible Inventory](04_ansible_inventory_).
 
 #### 4. Building and Running the Target Container (`setup_container` function)
 
-This part of the script is responsible for creating and launching our temporary target machine (a container) for Ansible to interact with. You'll learn more about this container in the next chapter, [Ansible Target Container](03_ansible_target_container_.md).
+This part of the script is responsible for creating and launching our temporary target machine (a container) for Ansible to interact with. You'll learn more about this container in the next chapter, [Ansible Target Container](03_ansible_target_container_).
 
 ```bash
 # File: RUN_PLAYBOOK.bash
@@ -266,11 +266,11 @@ setup_vault() {
     fi
 }
 ```
-*   **Explanation:** It checks if `vault-pw.txt` exists. If not, it creates the file and puts a generic "password" string inside. In a real-world scenario, you would handle vault passwords much more securely. The `ANSIBLE_VAULT_PASSWORD_FILE` environment variable, set in [Chapter 1: Development Environment Setup](01_development_environment_setup_.md), tells Ansible to look for this file.
+*   **Explanation:** It checks if `vault-pw.txt` exists. If not, it creates the file and puts a generic "password" string inside. In a real-world scenario, you would handle vault passwords much more securely. The `ANSIBLE_VAULT_PASSWORD_FILE` environment variable, set in [Chapter 1: Development Environment Setup](01_development_environment_setup_), tells Ansible to look for this file.
 
 #### 6. Installing Ansible Roles (`setup_roles` function)
 
-Ansible [Ansible Role](06_ansible_role_.md) are reusable units of automation. This function ensures that any roles required by our playbook are installed.
+Ansible [Ansible Role](06_ansible_role_) are reusable units of automation. This function ensures that any roles required by our playbook are installed.
 
 ```bash
 # File: RUN_PLAYBOOK.bash
@@ -334,8 +334,8 @@ main "$@" # Call the main function with any arguments passed to the script
     *   The first lines call all the `setup_` functions, ensuring everything is perfectly prepared.
     *   `> "$ANSIBLE_LOG_FILE"`: This command clears the `ansible.log` file, so you get fresh logs for each run.
     *   `ANSIBLE_HOST_KEY_CHECKING=False`: This is an important setting passed directly to `ansible-playbook`. It tells Ansible *not* to verify the SSH host key of the target machine. While this simplifies testing in a sandbox, in a production environment, you would typically *enable* host key checking for security.
-    *   `ansible-playbook ...`: This is the command that actually runs your [Ansible Playbook](05_ansible_playbook_.md).
-        *   `--inventory inventory/main.yml`: Tells Ansible to use our project's [Ansible Inventory](04_ansible_inventory_.md) file, which lists our `localhost` and `ansible_target` hosts.
+    *   `ansible-playbook ...`: This is the command that actually runs your [Ansible Playbook](05_ansible_playbook_).
+        *   `--inventory inventory/main.yml`: Tells Ansible to use our project's [Ansible Inventory](04_ansible_inventory_) file, which lists our `localhost` and `ansible_target` hosts.
         *   `playbooks/sample_playbook.yml`: Points to the specific playbook file to execute.
 
 ## Conclusion
@@ -344,7 +344,7 @@ You've learned that `RUN_PLAYBOOK.bash` is an essential "start button" for your 
 
 Now that you understand how to execute the entire process with a single command, let's dive deeper into one of the key components the wrapper sets up: the target machine itself.
 
-[Next Chapter: Ansible Target Container](03_ansible_target_container_.md)
+[Next Chapter: Ansible Target Container](03_ansible_target_container_)
 
 ---
 
