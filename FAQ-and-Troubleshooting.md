@@ -1,0 +1,615 @@
+# FAQ and Troubleshooting Guide
+
+## Overview
+
+This guide addresses common questions and issues encountered when working with the **ans_dev_sandbox_playbook** project.
+
+---
+
+## Table of Contents
+
+1. [Frequently Asked Questions](#frequently-asked-questions)
+2. [Common Issues and Solutions](#common-issues-and-solutions)
+3. [Diagnostic Tools](#diagnostic-tools)
+4. [Getting Help](#getting-help)
+
+---
+
+## Frequently Asked Questions
+
+### General Questions
+
+#### Q: What is the difference between this playbook and `ans_dev_sandbox_role`?
+
+**A:** 
+- **`ans_dev_sandbox_playbook`** — A wrapper project that demonstrates using roles
+- **`ans_dev_sandbox_role`** — The actual reusable role that does the work
+- The playbook calls the role through the standard Ansible execution model
+
+#### Q: Can I use this on production servers?
+
+**A:** 
+**Not recommended.** This is a demonstration/learning project. The role simply clones a Git repository to a temporary directory. For production:
+- Use in non-critical environments first
+- Customize for your specific needs
+- Add production-specific error handling
+- Test thoroughly in staging
+- Consider using a configuration management tool (Terraform, etc.) for infrastructure
+
+#### Q: Do I need Docker/Podman?
+
+**A:** 
+No. They're optional and used by `RUN_PLAYBOOK.bash` for containerized testing. You can:
+- Run playbooks against `localhost` directly
+- Configure SSH access to real remote hosts in inventory
+- Use the playbook with or without containers
+
+#### Q: How do I run this against real production servers?
+
+**A:** 
+1. Update `inventory/main.yml` with real server IPs/hostnames
+2. Configure SSH access (keys, users, ports)
+3. Adjust variables for production (repository, paths, etc.)
+4. Run playbook:
+   ```bash
+   ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml
+   ```
+
+---
+
+### Configuration Questions
+
+#### Q: How do I add more hosts to the inventory?
+
+**A:**
+Edit `inventory/main.yml`:
+
+```yaml
+all:
+  hosts:
+    localhost:
+      ansible_connection: local
+    
+    # Add new host
+    my_server:
+      ansible_host: 192.168.1.100
+      ansible_port: 22
+      ansible_user: admin
+  
+  children:
+    local:
+      hosts:
+        localhost: {}
+```
+
+Then verify:
+```bash
+ansible all -i inventory/main.yml --list-hosts
+```
+
+#### Q: How do I use a different branch of the role?
+
+**A:**
+Edit `roles/requirements.yml`:
+
+```yaml
+- src: https://github.com/briankearney/ans_dev_sandbox_role
+  scm: git
+  name: ans_dev_sandbox_role
+  version: develop  # Change from 'main' to 'develop'
+```
+
+Then reinstall:
+```bash
+ansible-galaxy install -r roles/requirements.yml --roles-path ./roles --force
+```
+
+#### Q: Can I use environment-specific configurations?
+
+**A:**
+Yes. Create separate inventory files:
+
+```
+inventory/
+├── main.yml              # Default/local
+├── production.yml        # Production
+├── staging.yml          # Staging
+└── development.yml      # Development
+```
+
+Run with appropriate inventory:
+```bash
+ansible-playbook -i inventory/production.yml playbooks/sample_playbook.yml
+```
+
+---
+
+### Variable and Secret Questions
+
+#### Q: How do I store sensitive data securely?
+
+**A:**
+Use Ansible Vault:
+
+```bash
+# Create encrypted file
+ansible-vault create defaults/secrets.yml
+
+# Edit encrypted file
+ansible-vault edit defaults/secrets.yml
+
+# Run playbook with vault
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  --ask-vault-pass
+```
+
+See [Advanced Topics](./Advanced-Topics) for complete vault guide.
+
+#### Q: How do I pass secrets from CI/CD?
+
+**A:**
+In CI/CD (GitHub Actions, GitLab CI, etc.):
+
+```bash
+# Store vault password as secret
+# Then use in pipeline
+echo "${{ secrets.VAULT_PASS }}" > /tmp/vault-pw.txt
+chmod 600 /tmp/vault-pw.txt
+
+# Run playbook
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  --vault-password-file /tmp/vault-pw.txt
+
+# Clean up
+rm /tmp/vault-pw.txt
+```
+
+#### Q: Can I override variables from the command line?
+
+**A:**
+Yes, use `-e` flag:
+
+```bash
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  -e "git_repo_url=https://github.com/your/repo" \
+  -e "git_repo_version=v1.0"
+```
+
+---
+
+## Common Issues and Solutions
+
+### Issue: Ansible Command Not Found
+
+**Symptoms:** `ansible: command not found`
+
+**Cause:** Ansible not installed or not in PATH
+
+**Solution:**
+```bash
+# Install Ansible
+pip install ansible
+
+# Or use system package manager
+apt install ansible              # Ubuntu/Debian
+dnf install ansible              # Fedora/RHEL
+brew install ansible             # macOS
+
+# Verify installation
+ansible --version
+```
+
+### Issue: Python Interpreter Not Found
+
+**Symptoms:** `ERROR! the remote module interpreter is /usr/bin/python, but this location is not usable`
+
+**Cause:** Ansible can't find Python on target host
+
+**Solution:**
+```yaml
+# In inventory/main.yml
+all:
+  hosts:
+    localhost:
+      ansible_python_interpreter: /usr/bin/python3
+      # Or use auto-detection:
+      ansible_python_interpreter: auto_silent
+```
+
+Or specify on command line:
+```bash
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  -e 'ansible_python_interpreter=/usr/bin/python3'
+```
+
+### Issue: SSH Connection Failed
+
+**Symptoms:** `ERROR! Failed to connect to the host via ssh: Permission denied (publickey)`
+
+**Cause:** SSH key or credentials issue
+
+**Solution:**
+
+```bash
+# 1. Verify SSH key exists
+test -f ~/.ssh/id_rsa && echo "Key exists" || echo "Key not found"
+
+# 2. Check permissions (must be 600)
+chmod 600 ~/.ssh/id_rsa
+chmod 700 ~/.ssh
+
+# 3. Test SSH connection
+ssh -i ~/.ssh/id_rsa user@host
+
+# 4. Add to inventory
+all:
+  hosts:
+    target:
+      ansible_host: target.example.com
+      ansible_user: ubuntu
+      ansible_ssh_private_key_file: ~/.ssh/id_rsa
+```
+
+### Issue: Permission Denied on Task
+
+**Symptoms:** `Permission denied`, task fails with "access denied"
+
+**Cause:** Insufficient privileges for operation
+
+**Solution:**
+```yaml
+# Option 1: Use become (sudo)
+- name: Task requiring elevated privileges
+  command: /usr/bin/systemctl restart apache2
+  become: true  # Uses sudo
+  become_user: root
+
+# Option 2: Run as different user
+- name: Task running as specific user
+  command: /usr/bin/id
+  become: true
+  become_user: www-data
+
+# Option 3: Configure sudoers for password-less execution
+# On target host, add to /etc/sudoers (use visudo)
+# ansible ALL=(ALL) NOPASSWD: ALL
+```
+
+### Issue: Container Won't Start
+
+**Symptoms:** `docker: Error response from daemon` or `podman error`
+
+**Cause:** 
+- Docker/Podman daemon not running
+- Port already in use
+- Insufficient permissions
+
+**Solution:**
+```bash
+# 1. Start Docker daemon
+sudo systemctl start docker
+sudo systemctl enable docker  # Enable on boot
+
+# 2. Check if daemon is running
+docker ps
+
+# 3. Check for port conflicts
+netstat -tulpn | grep 2222
+
+# 4. Fix permissions (if needed)
+sudo usermod -aG docker $USER
+newgrp docker  # Apply group changes
+# Then logout and login again
+
+# 5. Try again
+./RUN_PLAYBOOK.bash
+```
+
+### Issue: Vault Password Wrong
+
+**Symptoms:** `ERROR! Decryption failed (no vault secrets) for 'defaults/main.yml'`
+
+**Cause:** Incorrect vault password provided
+
+**Solution:**
+```bash
+# 1. Try again with correct password
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  --ask-vault-pass
+# Enter correct password when prompted
+
+# 2. Or use password file
+echo 'correct-password' > ~/.vault_pass
+chmod 600 ~/.vault_pass
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  --vault-password-file ~/.vault_pass
+
+# 3. If you forgot password, you'll need to:
+# - Recover from backup
+# - Or re-encrypt with new password (if you have access)
+```
+
+### Issue: Task Hangs or Times Out
+
+**Symptoms:** Task runs but never completes, appears stuck
+
+**Cause:** 
+- Network connectivity issues
+- Slow operations
+- Waiting for user input
+
+**Solution:**
+```bash
+# 1. Increase timeout
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  -e 'ansible_command_timeout=300'  # 5 minutes
+
+# 2. Enable verbose output to see what's happening
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -vvvv
+
+# 3. In playbook, set task timeout
+- name: Long-running task
+  command: /slow/operation
+  async: 300    # Allow 300 seconds (5 minutes)
+  poll: 10      # Check every 10 seconds
+
+# 4. For shell commands, avoid prompts
+- name: Run command without prompts
+  shell: |
+    command_that_might_prompt < /dev/null
+```
+
+### Issue: Git Clone Fails
+
+**Symptoms:** `failed to connect to github.com`, `Repository not found`
+
+**Cause:** 
+- Network connectivity
+- Invalid repository URL
+- Authentication required
+
+**Solution:**
+```bash
+# 1. Test Git connectivity
+git ls-remote https://github.com/briankearney/ans_dev_sandbox_role HEAD
+
+# 2. Verify repository URL in defaults
+cat defaults/main.yml | grep git_repo_url
+
+# 3. For private repositories, use SSH with key
+- name: Clone private repository
+  ansible.builtin.git:
+    repo: git@github.com:org/private-repo.git
+    dest: /tmp/repo
+    key_file: ~/.ssh/github_key
+
+# 4. Or provide credentials inline
+- name: Clone with credentials
+  ansible.builtin.git:
+    repo: "https://user:{{ github_token }}@github.com/org/repo.git"
+    dest: /tmp/repo
+```
+
+### Issue: File Not Found in Role
+
+**Symptoms:** `ERROR! Unable to find role`, `ERROR! 'include_tasks: {{ file }}' requires a module`
+
+**Cause:** 
+- Role not installed
+- Wrong path
+- Syntax error
+
+**Solution:**
+```bash
+# 1. Install roles
+ansible-galaxy install -r roles/requirements.yml --roles-path ./roles
+
+# 2. Verify role installed
+ls -la roles/
+ls -la roles/ans_dev_sandbox_role/
+
+# 3. Check include_tasks syntax
+# Should be:
+- name: Include task
+  ansible.builtin.include_tasks:
+    file: subtask.yml
+
+# 4. Verify task file exists
+ls -la roles/ans_dev_sandbox_role/tasks/
+
+# 5. Check for path issues
+# Task files must be relative to tasks/ directory
+```
+
+---
+
+## Diagnostic Tools
+
+### Verify Installation
+
+```bash
+#!/bin/bash
+# Script to verify all components are installed
+
+echo "Checking Ansible installation..."
+ansible --version || echo "✗ Ansible not found"
+
+echo "Checking Python..."
+python3 --version || echo "✗ Python not found"
+
+echo "Checking Git..."
+git --version || echo "✗ Git not found"
+
+echo "Checking Docker/Podman..."
+if command -v docker &> /dev/null; then
+    echo "✓ Docker found: $(docker --version)"
+elif command -v podman &> /dev/null; then
+    echo "✓ Podman found: $(podman --version)"
+else
+    echo "! Neither Docker nor Podman found"
+fi
+
+echo "Checking virtual environment..."
+if [[ -d .venv ]]; then
+    echo "✓ Virtual environment exists"
+else
+    echo "! Virtual environment not found"
+fi
+```
+
+### Test Ansible Connectivity
+
+```bash
+#!/bin/bash
+# Test connection to all inventory hosts
+
+echo "Testing Ansible connectivity..."
+
+# List all hosts
+echo "Hosts in inventory:"
+ansible all -i inventory/main.yml --list-hosts
+
+# Ping each host
+echo "Pinging hosts..."
+ansible all -i inventory/main.yml -m ping
+
+# Gather facts
+echo "Gathering facts..."
+ansible all -i inventory/main.yml -m setup -a "filter=ansible_distribution" | head -20
+```
+
+### Debug Role Execution
+
+```bash
+#!/bin/bash
+# Detailed debugging of role execution
+
+echo "Debugging role execution..."
+
+# List role tasks
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  --list-tasks
+
+# List role variables
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
+  --list-vars
+
+# Run with maximum verbosity
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -vvvv
+```
+
+---
+
+## Getting Help
+
+### Resources
+
+1. **Official Documentation**
+   - [Ansible Documentation](https://docs.ansible.com/)
+   - [Ansible Best Practices](https://docs.ansible.com/ansible/latest/tips_tricks/)
+
+2. **Community**
+   - [Ansible Community](https://www.ansible.com/community)
+   - [Stack Overflow](https://stackoverflow.com/questions/tagged/ansible) (tag: ansible)
+   - [Reddit](https://www.reddit.com/r/ansible/) - r/ansible
+
+3. **Project-Specific**
+   - GitHub Issues (on the project repository)
+   - Project README.md files
+   - Inline comments in playbooks/roles
+
+### How to Report Issues
+
+When reporting a problem, include:
+
+```
+**Environment:**
+- OS: [Linux/macOS/Windows]
+- Python version: [output of `python3 --version`]
+- Ansible version: [output of `ansible --version`]
+- Container runtime: [Docker/Podman/None]
+
+**Steps to reproduce:**
+1. [First step]
+2. [Second step]
+3. [...]
+
+**Expected behavior:**
+[What should happen]
+
+**Actual behavior:**
+[What actually happens]
+
+**Error output:**
+[Complete error message, wrapped in code block]
+
+**Configuration:**
+- Playbook file: [which playbook]
+- Inventory file: [which inventory]
+- Variables used: [any custom variables]
+```
+
+### Example Issue Report
+
+```
+**Environment:**
+- OS: Ubuntu 22.04
+- Python version: 3.10.8
+- Ansible version: 2.14.0
+- Container runtime: Docker
+
+**Steps to reproduce:**
+1. `git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git`
+2. `cd ans_dev_sandbox_playbook`
+3. `source ACTIVATE_SANDBOX_ENV.bash`
+4. `ansible-galaxy install -r roles/requirements.yml --roles-path ./roles`
+5. `ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml`
+
+**Error output:**
+```
+ERROR! 'ans_dev_sandbox_role' is not a valid role
+```
+
+**Expected behavior:**
+Playbook should execute successfully
+
+**Actual behavior:**
+Playbook fails saying role is not valid
+```
+
+---
+
+## Quick Reference: Common Commands
+
+```bash
+# Setup
+source ACTIVATE_SANDBOX_ENV.bash
+ansible-galaxy install -r roles/requirements.yml --roles-path ./roles
+
+# Validate
+ansible-playbook playbooks/sample_playbook.yml --syntax-check
+yamllint playbooks/sample_playbook.yml
+ansible-lint playbooks/sample_playbook.yml
+
+# Test
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml --check --diff
+
+# Run
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml
+
+# Debug
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -vvvv
+ansible all -i inventory/main.yml -m ping
+ansible all -i inventory/main.yml -m setup
+
+# Container
+./RUN_PLAYBOOK.bash
+docker ps  # or: podman ps
+```
+
+---
+
+**Previous Page:** [Testing & Validation](./Testing-and-Validation)  
+**Next Page:** [File Reference](./File-Reference)
+
+*Last Updated: November 2024*
