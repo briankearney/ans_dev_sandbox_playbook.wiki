@@ -2,13 +2,13 @@
 
 ## Quick Navigation
 
-### 📌 Essential Pages
+###  Essential Pages
 - **[Home](./Home)** — Start here for overview
 - **[Getting Started](./Getting-Started)** — Setup in 15 minutes
 - **[Architecture](./Architecture)** — System design and components
 - **[FAQ & Troubleshooting](./FAQ-and-Troubleshooting)** — Common issues and solutions
 
-### 📖 Documentation Pages
+###  Documentation Pages
 - **[Configuration Guide](./Configuration)** — Customize your setup
 - **[Playbooks Documentation](./Playbooks)** — How playbooks work
 - **[Ansible Role Reference](./Ansible-Role-Reference)** — The core role explained
@@ -21,7 +21,7 @@
 
 ## Complete Page Descriptions
 
-### 🏠 [Home](./Home) 
+###  [Home](./Home) 
 **What:** Wiki landing page and navigation hub  
 **Length:** ~2000 words  
 **Contains:**
@@ -35,7 +35,7 @@
 
 ---
 
-### 🚀 [Getting Started](./Getting-Started)
+###  [Getting Started](./Getting-Started)
 **What:** Step-by-step setup guide  
 **Length:** ~3000 words  
 **Sections:**
@@ -64,7 +64,7 @@
 
 ---
 
-### 🏗️ [Architecture](./Architecture)
+### ️ [Architecture](./Architecture)
 **What:** System design and component relationships  
 **Length:** ~3500 words  
 **Features:**
@@ -93,7 +93,7 @@
 
 ---
 
-### ⚙️ [Configuration Guide](./Configuration)
+### ️ [Configuration Guide](./Configuration)
 **What:** Inventory, variables, and customization  
 **Length:** ~4000 words  
 **Sections:**
@@ -126,7 +126,7 @@
 
 ---
 
-### 📝 [Playbooks Documentation](./Playbooks)
+###  [Playbooks Documentation](./Playbooks)
 **What:** Understanding and creating playbooks  
 **Length:** ~3500 words  
 **Sections:**
@@ -160,7 +160,7 @@
 
 ---
 
-### 🎯 [Ansible Role Reference](./Ansible-Role-Reference)
+###  [Ansible Role Reference](./Ansible-Role-Reference)
 **What:** Deep dive into ans_dev_sandbox_role  
 **Length:** ~4500 words  
 **Sections:**
@@ -198,7 +198,7 @@
 
 ---
 
-### 🔧 [Helper Scripts](./Helper-Scripts)
+###  [Helper Scripts](./Helper-Scripts)
 **What:** Automation scripts explained  
 **Length:** ~3000 words  
 **Sections:**
@@ -239,7 +239,7 @@
 
 ---
 
-### 🚨 [Advanced Topics](./Advanced-Topics)
+###  [Advanced Topics](./Advanced-Topics)
 **What:** Enterprise features and best practices  
 **Length:** ~4500 words  
 **Sections:**
@@ -292,7 +292,7 @@
 
 ---
 
-### ✅ [Testing & Validation](./Testing-and-Validation)
+###  [Testing & Validation](./Testing-and-Validation)
 **What:** Quality assurance and testing practices  
 **Length:** ~3500 words  
 **Sections:**
@@ -328,7 +328,7 @@
 
 ---
 
-### ❓ [FAQ & Troubleshooting](./FAQ-and-Troubleshooting)
+###  [FAQ & Troubleshooting](./FAQ-and-Troubleshooting)
 **What:** Common questions and problems solved  
 **Length:** ~3000 words  
 **Sections:**
@@ -378,7 +378,7 @@
 
 ---
 
-### 📚 [File Reference](./File-Reference)
+###  [File Reference](./File-Reference)
 **What:** Every file in the project explained  
 **Length:** ~2500 words  
 **Sections:**
@@ -428,7 +428,7 @@
 
 ## Learning Paths
 
-### 👶 Beginner Path (First Time Users)
+###  Beginner Path (First Time Users)
 1. **[Home](./Home)** — 10 min read
 2. **[Getting Started](./Getting-Started)** — 15 min setup
 3. **[Architecture](./Architecture)** — 15 min read
@@ -437,20 +437,20 @@
 
 **Total time:** ~1 hour to working system
 
-### 🏗️ Builder Path (Extending Project)
+### ️ Builder Path (Extending Project)
 1. **[Architecture](./Architecture)** — Understand design
 2. **[Playbooks](./Playbooks)** — Create custom plays
 3. **[Configuration](./Configuration)** — Add hosts/variables
 4. **[Ansible Role Reference](./Ansible-Role-Reference)** — Extend role
 5. **[Advanced Topics](./Advanced-Topics)** — Optimize
 
-### 🔒 Security Path (Production Ready)
+###  Security Path (Production Ready)
 1. **[Advanced Topics](./Advanced-Topics)** — Vault & security
 2. **[Configuration](./Configuration)** — Multi-environment
 3. **[Testing & Validation](./Testing-and-Validation)** — Quality
 4. **[FAQ & Troubleshooting](./FAQ-and-Troubleshooting)** — Troubleshoot
 
-### 🐛 Debugging Path (Solving Problems)
+###  Debugging Path (Solving Problems)
 1. **[FAQ & Troubleshooting](./FAQ-and-Troubleshooting)** — Common issues
 2. **[Testing & Validation](./Testing-and-Validation)** — Validation tools
 3. **[Architecture](./Architecture)** — Understanding flow
@@ -591,17 +591,17 @@ To improve this documentation:
 
 ## Quick Links
 
-- 🏠 [Home](./Home)
-- 🚀 [Getting Started](./Getting-Started)
-- 🏗️ [Architecture](./Architecture)
-- ⚙️ [Configuration](./Configuration)
-- 📝 [Playbooks](./Playbooks)
-- 🎯 [Role Reference](./Ansible-Role-Reference)
-- 🔧 [Helper Scripts](./Helper-Scripts)
-- 🚨 [Advanced Topics](./Advanced-Topics)
-- ✅ [Testing](./Testing-and-Validation)
-- ❓ [FAQ](./FAQ-and-Troubleshooting)
-- 📚 [File Reference](./File-Reference)
+-  [Home](./Home)
+-  [Getting Started](./Getting-Started)
+- ️ [Architecture](./Architecture)
+- ️ [Configuration](./Configuration)
+-  [Playbooks](./Playbooks)
+-  [Role Reference](./Ansible-Role-Reference)
+-  [Helper Scripts](./Helper-Scripts)
+-  [Advanced Topics](./Advanced-Topics)
+-  [Testing](./Testing-and-Validation)
+-  [FAQ](./FAQ-and-Troubleshooting)
+-  [File Reference](./File-Reference)
 
 ---
 

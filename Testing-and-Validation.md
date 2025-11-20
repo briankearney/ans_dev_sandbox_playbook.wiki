@@ -433,9 +433,9 @@ echo "Running basic playbook test..."
 ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml
 
 if [ $? -eq 0 ]; then
-    echo "✓ Playbook test passed"
+    echo " Playbook test passed"
 else
-    echo "✗ Playbook test failed"
+    echo " Playbook test failed"
     exit 1
 fi
 ```
@@ -462,9 +462,9 @@ REPO_URL=$(ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml 
   --check 2>&1 | grep git_repo_url)
 
 if [[ $REPO_URL == *"test/repo"* ]]; then
-    echo "✓ Variable override test passed"
+    echo " Variable override test passed"
 else
-    echo "✗ Variable override test failed"
+    echo " Variable override test failed"
     exit 1
 fi
 ```
@@ -492,14 +492,14 @@ REQUIRED_TASKS=(
 
 for task in "${REQUIRED_TASKS[@]}"; do
     if echo "$OUTPUT" | grep -q "$task"; then
-        echo "✓ Found task: $task"
+        echo " Found task: $task"
     else
-        echo "✗ Missing task: $task"
+        echo " Missing task: $task"
         exit 1
     fi
 done
 
-echo "✓ All required tasks executed"
+echo " All required tasks executed"
 ```
 
 ### Scenario 4: Error Handling Test
@@ -513,18 +513,18 @@ echo "Testing error handling..."
 
 # Test 1: Invalid inventory
 ansible-playbook -i /nonexistent/inventory.yml playbooks/sample_playbook.yml 2>&1 | \
-    grep -q "Unable to parse" && echo "✓ Handles invalid inventory" || exit 1
+    grep -q "Unable to parse" && echo " Handles invalid inventory" || exit 1
 
 # Test 2: Syntax error
 echo "- name: Bad play" > /tmp/bad.yml  # Missing required fields
 ansible-playbook /tmp/bad.yml --syntax-check 2>&1 | \
-    grep -q "ERROR" && echo "✓ Detects syntax errors" || exit 1
+    grep -q "ERROR" && echo " Detects syntax errors" || exit 1
 
 # Test 3: Missing role
 ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
   -e "missing_role_test=true" 2>&1 | \
     grep -i "error\|failed" | wc -l > /dev/null && \
-    echo "✓ Handles missing resources" || exit 1
+    echo " Handles missing resources" || exit 1
 ```
 
 ### Scenario 5: Container Integration Test
@@ -540,25 +540,25 @@ echo "Testing container integration..."
 # Test 1: Build container
 docker build -f containerfile -t ansible_target:test . || \
     podman build -f containerfile -t ansible_target:test .
-echo "✓ Container builds successfully"
+echo " Container builds successfully"
 
 # Test 2: Run container
 CONTAINER_ID=$(docker run -d -p 2223:22 ansible_target:test || \
                podman run -d -p 2223:22 ansible_target:test)
-echo "✓ Container starts successfully: $CONTAINER_ID"
+echo " Container starts successfully: $CONTAINER_ID"
 
 # Test 3: Wait for SSH
 sleep 5
 if nc -z localhost 2223; then
-    echo "✓ Container SSH port is open"
+    echo " Container SSH port is open"
 else
-    echo "✗ SSH port not responding"
+    echo " SSH port not responding"
     exit 1
 fi
 
 # Test 4: Cleanup
 docker stop $CONTAINER_ID || podman stop $CONTAINER_ID
-echo "✓ Container cleanup successful"
+echo " Container cleanup successful"
 ```
 
 ---

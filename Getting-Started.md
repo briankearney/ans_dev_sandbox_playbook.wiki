@@ -353,7 +353,7 @@ Specifies roles to download from Galaxy:
 
 ## Next Steps
 
-🎉 **Congratulations! You've successfully set up the playbook.**
+ **Congratulations! You've successfully set up the playbook.**
 
 Here's where to go next:
 
@@ -401,13 +401,13 @@ ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -f 10
 
 ## Tips for Success
 
-✅ **Always use `--check --diff` first** when testing new playbooks  
-✅ **Use verbose flags** (`-v`, `-vv`, `-vvv`) to debug issues  
-✅ **Read the ansible.cfg file** to understand configuration  
-✅ **Keep inventory organized** in groups for clarity  
-✅ **Use meaningful names** for plays and tasks  
-✅ **Test locally before deploying** to production  
-✅ **Document your changes** with comments  
+ **Always use `--check --diff` first** when testing new playbooks  
+ **Use verbose flags** (`-v`, `-vv`, `-vvv`) to debug issues  
+ **Read the ansible.cfg file** to understand configuration  
+ **Keep inventory organized** in groups for clarity  
+ **Use meaningful names** for plays and tasks  
+ **Test locally before deploying** to production  
+ **Document your changes** with comments  
 
 ---
 

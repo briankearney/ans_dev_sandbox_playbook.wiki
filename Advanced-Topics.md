@@ -220,7 +220,7 @@ vault_ssl_certificate: !vault |
 
 ### Vault Security Best Practices
 
-#### ✅ DO's
+####  DO's
 
 1. **Use secure passwords**
    ```bash
@@ -253,7 +253,7 @@ vault_ssl_certificate: !vault |
                        defaults/vault.yml
    ```
 
-#### ❌ DON'Ts
+####  DON'Ts
 
 1. **Don't commit vault passwords**
    ```bash

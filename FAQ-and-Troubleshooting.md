@@ -432,26 +432,26 @@ ls -la roles/ans_dev_sandbox_role/tasks/
 # Script to verify all components are installed
 
 echo "Checking Ansible installation..."
-ansible --version || echo "✗ Ansible not found"
+ansible --version || echo " Ansible not found"
 
 echo "Checking Python..."
-python3 --version || echo "✗ Python not found"
+python3 --version || echo " Python not found"
 
 echo "Checking Git..."
-git --version || echo "✗ Git not found"
+git --version || echo " Git not found"
 
 echo "Checking Docker/Podman..."
 if command -v docker &> /dev/null; then
-    echo "✓ Docker found: $(docker --version)"
+    echo " Docker found: $(docker --version)"
 elif command -v podman &> /dev/null; then
-    echo "✓ Podman found: $(podman --version)"
+    echo " Podman found: $(podman --version)"
 else
     echo "! Neither Docker nor Podman found"
 fi
 
 echo "Checking virtual environment..."
 if [[ -d .venv ]]; then
-    echo "✓ Virtual environment exists"
+    echo " Virtual environment exists"
 else
     echo "! Virtual environment not found"
 fi

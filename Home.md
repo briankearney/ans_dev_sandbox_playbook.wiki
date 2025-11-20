@@ -2,7 +2,7 @@
 
 Welcome to the **Ansible Development Sandbox Playbook** documentation hub. This wiki provides comprehensive, SEO-optimized guides for understanding, setting up, and extending this demonstration Ansible playbook project.
 
-## 📚 Documentation Overview
+##  Documentation Overview
 
 ### Quick Navigation
 - **[Getting Started](./Getting-Started)** — Quickstart guide with prerequisites and basic setup
@@ -18,7 +18,7 @@ Welcome to the **Ansible Development Sandbox Playbook** documentation hub. This 
 
 ---
 
-## 🎯 Project Overview
+##  Project Overview
 
 **ans_dev_sandbox_playbook** is a demonstration Ansible playbook that showcases industry best practices for:
 - Structuring Ansible projects for scalability
@@ -30,17 +30,17 @@ Welcome to the **Ansible Development Sandbox Playbook** documentation hub. This 
 
 ### Key Features
 
-✅ **Well-Organized Structure** — Standard Ansible directory layout following community conventions  
-✅ **Role Integration** — Demonstrates importing and using GitHub-hosted roles  
-✅ **Security Best Practices** — Built-in support for Ansible Vault encryption  
-✅ **Docker/Podman Support** — Containerized Ansible target for safe testing  
-✅ **Helper Scripts** — Bash and Python utilities for common operations  
-✅ **Comprehensive Documentation** — Extensive inline comments and per-directory READMEs  
-✅ **Development-Ready** — Virtual environment setup and quick-start scripts  
+ **Well-Organized Structure** — Standard Ansible directory layout following community conventions  
+ **Role Integration** — Demonstrates importing and using GitHub-hosted roles  
+ **Security Best Practices** — Built-in support for Ansible Vault encryption  
+ **Docker/Podman Support** — Containerized Ansible target for safe testing  
+ **Helper Scripts** — Bash and Python utilities for common operations  
+ **Comprehensive Documentation** — Extensive inline comments and per-directory READMEs  
+ **Development-Ready** — Virtual environment setup and quick-start scripts  
 
 ---
 
-## 🚀 Quick Start (30 seconds)
+##  Quick Start (30 seconds)
 
 ```bash
 # Clone and navigate to the playbook directory
@@ -61,7 +61,7 @@ For detailed setup instructions, see the **[Getting Started](./Getting-Started)*
 
 ---
 
-## 📂 Project Structure at a Glance
+##  Project Structure at a Glance
 
 ```
 ans_dev_sandbox_playbook/
@@ -87,7 +87,7 @@ ans_dev_sandbox_playbook/
 
 ---
 
-## 🔧 Typical Use Cases
+##  Typical Use Cases
 
 | Use Case | Guide |
 |----------|-------|
@@ -103,7 +103,7 @@ ans_dev_sandbox_playbook/
 
 ---
 
-## 📋 Prerequisites
+##  Prerequisites
 
 Before you begin, ensure you have:
 
@@ -116,7 +116,7 @@ Before you begin, ensure you have:
 
 ---
 
-## 🌟 Key Concepts
+##  Key Concepts
 
 ### What is an Ansible Playbook?
 An Ansible playbook is a YAML file that defines a set of tasks to be executed on remote hosts or locally. It's the primary way to organize and run Ansible automation.
@@ -132,7 +132,7 @@ Variables store configuration data. Sensitive variables can be encrypted using A
 
 ---
 
-## 📖 Documentation Standards
+##  Documentation Standards
 
 All documentation in this wiki follows these conventions:
 - **SEO-optimized** headings and sections for search engine visibility
@@ -144,7 +144,7 @@ All documentation in this wiki follows these conventions:
 
 ---
 
-## 🔗 Related Resources
+##  Related Resources
 
 - [Official Ansible Documentation](https://docs.ansible.com/)
 - [Ansible Community](https://www.ansible.com/community)
@@ -155,7 +155,7 @@ All documentation in this wiki follows these conventions:
 
 ---
 
-## 💡 Tips for Success
+##  Tips for Success
 
 1. **Start with the Getting Started guide** — It covers the essentials
 2. **Read inline comments** — YAML files include helpful context
@@ -167,16 +167,16 @@ All documentation in this wiki follows these conventions:
 
 ---
 
-## 📞 Support & Community
+##  Support & Community
 
-- 🐛 **Issues** — Report problems on the GitHub repository
-- 🤝 **Contributing** — Fork, develop, and submit pull requests
-- 📧 **Questions** — Consult the [FAQ](./FAQ-and-Troubleshooting) or official Ansible docs
-- 🌐 **Community** — Join the Ansible community forums and channels
+-  **Issues** — Report problems on the GitHub repository
+-  **Contributing** — Fork, develop, and submit pull requests
+-  **Questions** — Consult the [FAQ](./FAQ-and-Troubleshooting) or official Ansible docs
+-  **Community** — Join the Ansible community forums and channels
 
 ---
 
-## 📄 License
+##  License
 
 This project is licensed under the **MIT License** — see the `LICENSE` file in the repository.
 
@@ -188,4 +188,4 @@ This project is licensed under the **MIT License** — see the `LICENSE` file in
 
 ---
 
-*Happy automating! 🚀*
+*Happy automating! *

@@ -612,39 +612,39 @@ python3 -m venv .venv
 ```
 ans_dev_sandbox_playbook/
 │
-├── 📋 ansible.cfg                     # Ansible config
-├── 📋 containerfile                   # Container definition
-├── 📋 .gitignore                      # Git ignore rules
-├── 📋 LICENSE                         # MIT License
-├── 📋 README.md                       # Project README
+├──  ansible.cfg                     # Ansible config
+├──  containerfile                   # Container definition
+├──  .gitignore                      # Git ignore rules
+├──  LICENSE                         # MIT License
+├──  README.md                       # Project README
 │
-├── 📁 inventory/
+├──  inventory/
 │   ├── main.yml                       # Inventory definition
 │   └── README.md                      # Inventory docs
 │
-├── 📁 playbooks/
+├──  playbooks/
 │   ├── sample_playbook.yml            # Main playbook
 │   └── README.md                      # Playbooks docs
 │
-├── 📁 roles/
+├──  roles/
 │   └── requirements.yml               # Role dependencies
 │
-├── 📁 defaults/
+├──  defaults/
 │   ├── main.yml                       # Default variables
 │   └── README.md                      # Defaults docs
 │
-├── 🔧 ACTIVATE_SANDBOX_ENV.bash       # Environment setup
-├── 🔧 RUN_PLAYBOOK.bash               # Automated runner
-├── 🔧 DECRYPT_VAULTED_ITEMS.py        # Vault helper
+├──  ACTIVATE_SANDBOX_ENV.bash       # Environment setup
+├──  RUN_PLAYBOOK.bash               # Automated runner
+├──  DECRYPT_VAULTED_ITEMS.py        # Vault helper
 │
-├── 📁 .ansible/
+├──  .ansible/
 │   └── roles/
 │       └── ans_dev_sandbox_role/      # The actual role
 │
-├── 📁 .github/
+├──  .github/
 │   └── .copilot-instructions.md       # Dev guidelines
 │
-└── 📁 .git/                           # Git metadata
+└──  .git/                           # Git metadata
 ```
 
 ---

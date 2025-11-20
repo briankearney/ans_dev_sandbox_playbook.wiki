@@ -531,7 +531,7 @@ ansible-playbook -i inventory/production/hosts.yml playbooks/sample_playbook.yml
 
 ## Best Practices
 
-### ✅ DO's
+###  DO's
 
 1. **Use descriptive variable names**
    ```yaml
@@ -578,7 +578,7 @@ ansible-playbook -i inventory/production/hosts.yml playbooks/sample_playbook.yml
    vault_api_token: "{{ vault_api_token }}"
    ```
 
-### ❌ DON'Ts
+###  DON'Ts
 
 1. **Don't hardcode secrets in regular files**
    ```yaml

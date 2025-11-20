@@ -574,7 +574,7 @@ ansible-playbook -i inventory/main.yml playbooks/my_custom_playbook.yml
 
 ## Best Practices
 
-### ✅ DO's
+###  DO's
 
 1. **Give every play a descriptive name**
    ```yaml
@@ -638,7 +638,7 @@ ansible-playbook -i inventory/main.yml playbooks/my_custom_playbook.yml
          state: restarted
    ```
 
-### ❌ DON'Ts
+###  DON'Ts
 
 1. **Don't hardcode values that should be variables**
    ```yaml

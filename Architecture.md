@@ -25,27 +25,27 @@ This document provides a comprehensive architectural overview of the **ans_dev_s
 ```mermaid
 graph TB
     subgraph "Developer Workstation"
-        User["👤 Developer"]
-        Scripts["🔧 Helper Scripts<br/>(Bash/Python)"]
-        AnsibleBin["⚙️ Ansible Engine<br/>(ansible-playbook)"]
+        User[" Developer"]
+        Scripts[" Helper Scripts<br/>(Bash/Python)"]
+        AnsibleBin["️ Ansible Engine<br/>(ansible-playbook)"]
     end
     
     subgraph "Project Repository"
-        Inventory["📋 Inventory<br/>(hosts/groups)"]
-        Playbooks["📝 Playbooks<br/>(.yml files)"]
-        Roles["🎯 Roles<br/>(Galaxy/GitHub)"]
-        Defaults["🔧 Defaults<br/>(variables)"]
-        Config["⚙️ ansible.cfg"]
+        Inventory[" Inventory<br/>(hosts/groups)"]
+        Playbooks[" Playbooks<br/>(.yml files)"]
+        Roles[" Roles<br/>(Galaxy/GitHub)"]
+        Defaults[" Defaults<br/>(variables)"]
+        Config["️ ansible.cfg"]
     end
     
     subgraph "Execution Targets"
-        Localhost["🖥️ Localhost<br/>(local connection)"]
-        Container["🐳 SSH Container<br/>(Docker/Podman)"]
+        Localhost["️ Localhost<br/>(local connection)"]
+        Container[" SSH Container<br/>(Docker/Podman)"]
     end
     
     subgraph "Vault System"
-        Vault["🔐 Ansible Vault<br/>(encrypted secrets)"]
-        VaultHelper["🔑 DECRYPT_VAULTED<br/>_ITEMS.py"]
+        Vault[" Ansible Vault<br/>(encrypted secrets)"]
+        VaultHelper[" DECRYPT_VAULTED<br/>_ITEMS.py"]
     end
     
     User -->|triggers| Scripts
@@ -195,43 +195,43 @@ sequenceDiagram
 ```
 ans_dev_sandbox_playbook/
 │
-├── 📋 Configuration Files
+├──  Configuration Files
 │   ├── ansible.cfg                    # Ansible configuration
 │   ├── containerfile                  # Docker/Podman image def
 │   └── .gitignore                     # Git ignore rules
 │
-├── 📁 inventory/                      # Ansible inventory
+├──  inventory/                      # Ansible inventory
 │   ├── main.yml                       # Host and group definitions
 │   └── README.md                      # Inventory documentation
 │
-├── 📁 playbooks/                      # Ansible playbooks
+├──  playbooks/                      # Ansible playbooks
 │   ├── sample_playbook.yml            # Main playbook
 │   └── README.md                      # Playbook docs
 │
-├── 📁 roles/                          # Ansible roles
+├──  roles/                          # Ansible roles
 │   └── requirements.yml               # Galaxy role requirements
 │
-├── 📁 defaults/                       # Default variables
+├──  defaults/                       # Default variables
 │   ├── main.yml                       # Variable definitions
 │   └── README.md                      # Variables documentation
 │
-├── 🔧 Helper Scripts
+├──  Helper Scripts
 │   ├── ACTIVATE_SANDBOX_ENV.bash      # Environment activator
 │   ├── RUN_PLAYBOOK.bash              # Playbook runner
 │   └── DECRYPT_VAULTED_ITEMS.py       # Vault decryption tool
 │
-├── 📁 .ansible/
+├──  .ansible/
 │   └── roles/
 │       └── ans_dev_sandbox_role/      # The actual role (GitHub-hosted)
 │
-├── 📁 .github/
+├──  .github/
 │   └── .copilot-instructions.md       # AI assistant guidelines
 │
-├── 📝 Documentation
+├──  Documentation
 │   ├── README.md                      # Main project README
 │   └── LICENSE                        # MIT License
 │
-└── 📁 .git/                           # Git repository metadata
+└──  .git/                           # Git repository metadata
 ```
 
 ---

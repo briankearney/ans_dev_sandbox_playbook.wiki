@@ -58,36 +58,36 @@ License: MIT
 ```
 ans_dev_sandbox_role/
 │
-├── 📝 Documentation
+├──  Documentation
 │   ├── README.md                 # Role documentation
 │   └── LICENSE                   # MIT License
 │
-├── 📁 tasks/                     # Task definitions (execution layer)
+├──  tasks/                     # Task definitions (execution layer)
 │   ├── main.yml                  # Main task entry point
 │   ├── git_clone.yml             # Git cloning task (included)
 │   └── README.md                 # Task documentation
 │
-├── 📁 defaults/                  # Default variables (lowest priority)
+├──  defaults/                  # Default variables (lowest priority)
 │   ├── main.yml                  # Default variable values
 │   └── README.md                 # Defaults documentation
 │
-├── 📁 vars/                      # Role variables (higher priority)
+├──  vars/                      # Role variables (higher priority)
 │   ├── main.yml                  # Role-specific variables
 │   └── README.md                 # Variables documentation
 │
-├── 📁 meta/                      # Galaxy metadata
+├──  meta/                      # Galaxy metadata
 │   ├── main.yml                  # Role metadata, dependencies, platforms
 │   └── README.md                 # Metadata documentation
 │
-├── 📁 .github/                   # GitHub metadata
+├──  .github/                   # GitHub metadata
 │   └── .copilot-instructions.md  # Development guidelines
 │
-├── 🔧 Helper Scripts
+├──  Helper Scripts
 │   ├── ACTIVATE_SANDBOX_ENV.bash # Environment setup
 │   ├── DECRYPT_VAULTED_ITEMS.py  # Vault decryption helper
 │   └── (Role-level scripts)
 │
-└── 📁 .git/                      # Git repository metadata
+└──  .git/                      # Git repository metadata
 ```
 
 ---
