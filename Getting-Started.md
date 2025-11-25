@@ -89,6 +89,14 @@ This script will:
 - Locate or create a Python virtual environment in `.venv/`
 - Configure Ansible environment variables
 - Set up logging paths
+- Install Python dependencies from `requirements.txt`
+
+**Note:** The `requirements.txt` uses `ansible-dev-tools`, a meta-package that bundles:
+- `ansible-core` — Core Ansible engine
+- `ansible-lint` — Linting tool
+- `molecule` — Testing framework
+- `yamllint` — YAML validation
+- Other development tools
 
 **Alternative: Manual Virtual Environment Setup**
 
@@ -309,8 +317,14 @@ chmod +x RUN_PLAYBOOK.bash
 **Solution:**
 ```bash
 # Install required collections
-ansible-galaxy collection install ansible.posix
+ansible-galaxy collection install ansible.posix community.general
 ```
+
+**Note:** The project uses specific collection versions:
+- `ansible.posix` — Version 2.1.0 or compatible
+- `community.general` — Version 12.0.1 or compatible
+
+These are installed automatically by `RUN_PLAYBOOK.bash` if not present.
 
 ---
 

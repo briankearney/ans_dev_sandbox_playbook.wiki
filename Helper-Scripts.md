@@ -115,7 +115,11 @@ fi
 - If yes, activates it
 - If no, creates one
 
-#### 5. Finds Suitable Python Interpreter
+#### 5. Finds Suitable Python Interpreter (Two-Function Approach)
+
+The script uses two functions to select the optimal Python version:
+
+**Function 1: `find_python()` — Discovers Python Candidates**
 
 ```bash
 find_python() {
@@ -125,27 +129,62 @@ find_python() {
     for p in /usr/bin/python3* /usr/local/bin/python3* /opt/*/bin/python3*; do
         [[ -x "$p" ]] || continue
         ver=$("$p" -c 'import sys; v=sys.version_info; print("%d.%d.%d"%(v.major,v.minor,v.micro))' 2>/dev/null) || continue
-        # Prefer newer Python versions
+        # Build newline-separated list of path:version pairs
+        candidates="$candidates\n$p:$ver"
     done
+    printf '%s\n' "$candidates"
 }
 ```
 
-- Searches multiple locations for Python 3.x
-- Returns newest available version
-- Prefers 3.10+ for best compatibility
+- Searches `/usr/bin/`, `/usr/local/bin/`, `/opt/*/bin/` for `python3*` executables
+- Extracts semantic version for each candidate
+- Returns newline-separated list of `path:version` pairs
+- Also checks `python3` in PATH if not already found
+
+**Function 2: `select_python()` — Picks Best Version**
+
+```bash
+select_python() {
+    # Read candidates from stdin and select newest < 3.14.0
+    python3 -c 'import sys
+    best = None
+    best_path = None
+    for line in sys.stdin:
+        path, ver = line.split(":", 1)
+        parts = tuple(int(x) for x in ver.split(".")[:3])
+        if parts < (3, 14, 0) and (best is None or parts > best):
+            best = parts
+            best_path = path
+    print(best_path)'
+}
+```
+
+- Reads candidate list from stdin
+- Parses semantic versions (major.minor.micro)
+- Selects newest version **< 3.14.0** (excludes Python 3.14+)
+- Returns absolute path to chosen Python interpreter
+
+**Selection Algorithm:**
+1. Find all Python 3.x installations
+2. Parse semantic versions
+3. Filter: Only versions < 3.14.0
+4. Select: Highest version from filtered list
+5. Prefer: Python 3.10-3.13 range
 
 #### 6. Creates Virtual Environment
 
 ```bash
-# Use found Python version to create venv
-python_path=$(find_python)
-"$python_path" -m venv .venv
+# Use selected Python version to create venv
+candidates=$(find_python)
+picked=$(echo "$candidates" | select_python)
+"$picked" -m venv .venv
 source .venv/bin/activate
 ```
 
-- Creates `.venv/` directory
+- Creates `.venv/` directory using selected Python
 - Installs pip and setuptools
 - Activates the environment
+- Installs `requirements.txt` dependencies (includes `ansible-dev-tools`)
 
 ### Environment Variables Set
 
@@ -280,7 +319,7 @@ cp "$SSH_KEY_FILE.pub" "$SSH_AUTHORIZED_KEYS"
 
 **What happens:**
 - Creates `ssh_keys/` directory
-- Generates SSH key pair:
+- Generates SSH key pair (RSA by default, no key type specified):
   - `ssh_keys/ansible_target` — Private key
   - `ssh_keys/ansible_target.pub` — Public key
   - `ssh_keys/authorized_keys` — Copy of public key
@@ -373,10 +412,18 @@ if ! ansible-galaxy collection list 2>/dev/null | grep -q ansible.posix; then
     echo "Installing ansible.posix collection..."
     ansible-galaxy collection install ansible.posix
 fi
+
+if ! ansible-galaxy collection list 2>/dev/null | grep -q community.general; then
+    echo "Installing community.general collection..."
+    ansible-galaxy collection install community.general
+fi
 ```
 
-- Installs required Ansible collections
+- Installs required Ansible collections:
+  - `ansible.posix` (version 2.1.0 or compatible)
+  - `community.general` (version 12.0.1 or compatible)
 - Only installs if not already present
+- Collections are checked individually
 
 #### 9. Playbook Execution
 
