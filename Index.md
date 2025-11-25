@@ -64,7 +64,7 @@
 
 ---
 
-### ️ [Architecture](./Architecture)
+###  [Architecture](./Architecture)
 **What:** System design and component relationships  
 **Length:** ~3500 words  
 **Features:**
@@ -93,7 +93,7 @@
 
 ---
 
-### ⚙️ [Configuration Guide](./Configuration)
+###  [Configuration Guide](./Configuration)
 **What:** Inventory, variables, and customization  
 **Length:** ~4000 words  
 **Sections:**
@@ -440,7 +440,7 @@
 
 **Total time:** ~1 hour to working system
 
-### ️ Builder Path (Extending Project)
+###  Builder Path (Extending Project)
 1. **[Architecture](./Architecture)** — Understand design
 2. **[Playbooks](./Playbooks)** — Create custom plays
 3. **[Configuration](./Configuration)** — Add hosts/variables
@@ -596,8 +596,8 @@ To improve this documentation:
 
 -  [Home](./Home)
 -  [Getting Started](./Getting-Started)
-- ️ [Architecture](./Architecture)
-- ️ [Configuration](./Configuration)
+-  [Architecture](./Architecture)
+-  [Configuration](./Configuration)
 -  [Playbooks](./Playbooks)
 -  [Role Reference](./Ansible-Role-Reference)
 -  [Helper Scripts](./Helper-Scripts)

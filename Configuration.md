@@ -31,11 +31,11 @@ Instead, this repository uses **environment variables** exclusively for configur
 ### Environment-Based Configuration
 
 All Ansible configuration is managed through environment variables set by `ACTIVATE_SANDBOX_ENV.bash`. This approach provides:
-- ✅ **Enterprise compatibility** - Works in environments that prohibit `ansible.cfg`
-- ✅ **Explicit configuration** - All settings visible in one script
-- ✅ **Session isolation** - Settings only apply to the current shell session
-- ✅ **Easy auditing** - Configuration changes tracked in version control
-- ✅ **No side effects** - Doesn't modify global Ansible behavior
+-  **Enterprise compatibility** - Works in environments that prohibit `ansible.cfg`
+-  **Explicit configuration** - All settings visible in one script
+-  **Session isolation** - Settings only apply to the current shell session
+-  **Easy auditing** - Configuration changes tracked in version control
+-  **No side effects** - Doesn't modify global Ansible behavior
 
 ### Key Environment Variables
 

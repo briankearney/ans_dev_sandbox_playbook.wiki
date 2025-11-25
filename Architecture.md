@@ -27,7 +27,7 @@ graph TB
     subgraph "Developer Workstation"
         User[" Developer"]
         Scripts[" Helper Scripts<br/>(Bash/Python)"]
-        AnsibleBin["️ Ansible Engine<br/>(ansible-playbook)"]
+        AnsibleBin[" Ansible Engine<br/>(ansible-playbook)"]
     end
     
     subgraph "Project Repository"
@@ -35,11 +35,11 @@ graph TB
         Playbooks[" Playbooks<br/>(.yml files)"]
         Roles[" Roles<br/>(Galaxy/GitHub)"]
         Defaults[" Defaults<br/>(variables)"]
-        EnvVars["⚙️ Environment<br/>Variables"]
+        EnvVars[" Environment<br/>Variables"]
     end
     
     subgraph "Execution Targets"
-        Localhost["️ Localhost<br/>(local connection)"]
+        Localhost[" Localhost<br/>(local connection)"]
         Container[" SSH Container<br/>(Docker/Podman)"]
     end
     
@@ -195,41 +195,41 @@ sequenceDiagram
 ```
 ans_dev_sandbox_playbook/
 │
-├── 📁 .github/                      # GitHub Actions workflows
+├──  .github/                      # GitHub Actions workflows
 │   └── workflows/
 │       ├── molecule.yml               # Molecule test matrix
 │       └── unit-tests.yml             # Unit test matrix
 │
-├── 📄 Configuration Files
+├──  Configuration Files
 │   ├── containerfile                  # Docker/Podman image def
 │   ├── requirements.txt               # Python dependencies
 │   └── .gitignore                     # Git ignore rules
 │
-├── 📁 inventory/                    # Ansible inventory
+├──  inventory/                    # Ansible inventory
 │   ├── main.yml                       # Host and group definitions
 │   └── README.md                      # Inventory documentation
 │
-├── 📁 playbooks/                    # Ansible playbooks
+├──  playbooks/                    # Ansible playbooks
 │   ├── sample_playbook.yml            # Main playbook
 │   └── README.md                      # Playbook docs
 │
-├── 📁 roles/                        # Ansible roles
+├──  roles/                        # Ansible roles
 │   └── requirements.yml               # Galaxy role requirements
 │
-├── 📁 defaults/                     # Default variables
+├──  defaults/                     # Default variables
 │   ├── main.yml                       # Variable definitions
 │   └── README.md                      # Variables documentation
 │
-├── 📁 molecule/                     # Molecule testing scenarios
+├──  molecule/                     # Molecule testing scenarios
 │   ├── default/                       # Full test with idempotence
 │   ├── localhost-only/                # Localhost-only tests
 │   └── with-linting/                  # Linting scenario
 │
-├── 📁 tests/                        # Unit tests
+├──  tests/                        # Unit tests
 │   ├── test_activate_sandbox_env.bash
 │   └── test_run_playbook.bash
 │
-├── 🔧 Helper Scripts
+├──  Helper Scripts
 │   ├── ACTIVATE_SANDBOX_ENV.bash      # Environment activator
 │   ├── RUN_PLAYBOOK.bash              # Playbook runner
 │   └── DECRYPT_VAULTED_ITEMS.py       # Vault decryption tool
@@ -258,12 +258,12 @@ Ansible resolves variables in this priority order (higher = overrides lower):
 
 ```mermaid
 graph TD
-    A["1️⃣ Command-line Variables<br/>(-e 'var=value')"]
-    B["2️⃣ Play Variables<br/>(vars: block)"]
-    C["3️⃣ Host/Group Variables<br/>(inventory)"]
-    D["4️⃣ Role Variables<br/>(vars/main.yml)"]
-    E["5️⃣ Role Defaults<br/>(defaults/main.yml)"]
-    F["6️⃣ Facts from Target<br/>(gathered at runtime)"]
+    A[" Command-line Variables<br/>(-e 'var=value')"]
+    B[" Play Variables<br/>(vars: block)"]
+    C[" Host/Group Variables<br/>(inventory)"]
+    D[" Role Variables<br/>(vars/main.yml)"]
+    E[" Role Defaults<br/>(defaults/main.yml)"]
+    F[" Facts from Target<br/>(gathered at runtime)"]
     
     A --> |overrides| B
     B --> |overrides| C

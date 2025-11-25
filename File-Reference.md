@@ -757,54 +757,54 @@ python3 -m venv .venv
 ```
 ans_dev_sandbox_playbook/
 │
-├── 📄 Configuration & Documentation
+├──  Configuration & Documentation
 │   ├── README.md                      # Project README
 │   ├── LICENSE                        # MIT License
 │   ├── requirements.txt               # Python dependencies
 │   ├── containerfile                  # Container definition
 │   └── .gitignore                     # Git ignore rules
 │
-├── 📁 .github/                       # GitHub Actions & config
+├──  .github/                       # GitHub Actions & config
 │   ├── workflows/
 │   │   ├── molecule.yml               # Molecule test workflow
 │   │   └── unit-tests.yml             # Unit test workflow
 │   └── .copilot-instructions.md       # Dev guidelines
 │
-├── 📁 inventory/
+├──  inventory/
 │   ├── main.yml                       # Inventory definition
 │   └── README.md                      # Inventory docs
 │
-├── 📁 playbooks/
+├──  playbooks/
 │   ├── sample_playbook.yml            # Main playbook
 │   └── README.md                      # Playbooks docs
 │
-├── 📁 roles/
+├──  roles/
 │   └── requirements.yml               # Role dependencies
 │
-├── 📁 defaults/
+├──  defaults/
 │   ├── main.yml                       # Default variables
 │   └── README.md                      # Defaults docs
 │
-├── 📁 molecule/                      # Molecule testing scenarios
+├──  molecule/                      # Molecule testing scenarios
 │   ├── default/                       # Full test with idempotence
 │   ├── localhost-only/                # Localhost tests
 │   └── with-linting/                  # Linting scenario
 │
-├── 📁 tests/                         # Unit tests
+├──  tests/                         # Unit tests
 │   ├── test_activate_sandbox_env.bash
 │   └── test_run_playbook.bash
 │
-├── 🔧 Helper Scripts
+├──  Helper Scripts
 │   ├── ACTIVATE_SANDBOX_ENV.bash      # Environment setup
 │   ├── RUN_PLAYBOOK.bash              # Automated runner
 │   ├── DECRYPT_VAULTED_ITEMS.py       # Vault helper
 │   └── test_DECRYPT_VAULTED_ITEMS.py  # Python unit tests
 │
-├── 📁 .ansible/                      # Runtime (not in repo)
+├──  .ansible/                      # Runtime (not in repo)
 │   └── roles/
 │       └── ans_dev_sandbox_role/      # The actual role
 │
-└── 📁 .git/                          # Git metadata
+└──  .git/                          # Git metadata
 
 Note: No ansible.cfg file — all configuration via environment variables
 ```
