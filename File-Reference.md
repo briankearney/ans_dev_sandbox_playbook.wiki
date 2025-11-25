@@ -13,39 +13,19 @@ This guide provides a detailed reference for every file in the **ans_dev_sandbox
 3. [Playbooks Directory](#playbooks-directory)
 4. [Roles Directory](#roles-directory)
 5. [Defaults Directory](#defaults-directory)
-6. [Helper Scripts](#helper-scripts)
-7. [Hidden/Config Files](#hiddenconfig-files)
+6. [Molecule Directory](#molecule-directory)
+7. [Tests Directory](#tests-directory)
+8. [GitHub Directory](#github-directory)
+9. [Helper Scripts](#helper-scripts)
+10. [Hidden/Config Files](#hiddenconfig-files)
 
 ---
 
 ## Project Root Files
 
-### ansible.cfg
+### Configuration Philosophy
 
-**Purpose:** Ansible configuration file that controls global Ansible behavior
-
-**Location:** `ans_dev_sandbox_playbook/ansible.cfg`
-
-**Type:** Configuration (INI format)
-
-**Key Settings:**
-```ini
-[defaults]
-roles_path = ./roles           # Where to find roles
-inventory = inventory/main.yml # Default inventory
-```
-
-**Usage:**
-- Automatically loaded by Ansible
-- Controls default behavior for all playbook runs
-- Can be overridden by environment variables
-
-**When to modify:**
-- Changing role paths
-- Enabling/disabling features
-- Adjusting default settings
-
-**Related:** [Architecture - Ansible Configuration](./Architecture#ansible-configuration)
+**Important:** This project does **not** include an `ansible.cfg` file by design. All Ansible configuration is managed through environment variables set by `ACTIVATE_SANDBOX_ENV.bash`. See [Configuration Guide](./Configuration) for details.
 
 ---
 
@@ -407,6 +387,171 @@ sample_message: "Hello from sample playbook"
 
 ---
 
+## Molecule Directory
+
+### Overview
+
+**Purpose:** Automated testing infrastructure using Molecule
+
+**Location:** `ans_dev_sandbox_playbook/molecule/`
+
+**Type:** Testing framework configuration
+
+### molecule/README.md
+
+**Purpose:** Comprehensive Molecule testing documentation
+
+**Content:**
+- Overview of testing scenarios
+- Prerequisites and setup
+- Usage instructions for each scenario
+- Step-by-step testing guide
+
+### Scenarios
+
+#### molecule/default/
+**Purpose:** Full test sequence with idempotence checking
+
+**Files:**
+- `molecule.yml` — Scenario configuration
+- `converge.yml` — Playbook execution
+- `verify.yml` — Post-execution validation
+- `prepare.yml` — Pre-execution setup
+- `cleanup.yml` — Post-test cleanup
+
+**Usage:**
+```bash
+molecule test -s default
+```
+
+#### molecule/localhost-only/
+**Purpose:** Test localhost connection configuration
+
+**Usage:**
+```bash
+molecule test -s localhost-only
+```
+
+#### molecule/with-linting/
+**Purpose:** Linting scenario (linting now run externally for Molecule ≥25)
+
+**Usage:**
+```bash
+molecule test -s with-linting
+yamllint .
+ansible-lint playbooks/ molecule/
+```
+
+**Related:** [Testing and Validation](./Testing-and-Validation#molecule-testing)
+
+---
+
+## Tests Directory
+
+### Overview
+
+**Purpose:** Unit tests for helper scripts
+
+**Location:** `ans_dev_sandbox_playbook/tests/`
+
+**Type:** Bash unit test scripts
+
+### tests/test_activate_sandbox_env.bash
+
+**Purpose:** Unit tests for `ACTIVATE_SANDBOX_ENV.bash`
+
+**Tests:**
+- Python version selection (newest < 3.14)
+- Directory resolution
+- Virtual environment creation
+- Environment variable configuration
+
+**Usage:**
+```bash
+bash tests/test_activate_sandbox_env.bash
+```
+
+### tests/test_run_playbook.bash
+
+**Purpose:** Unit tests for `RUN_PLAYBOOK.bash`
+
+**Tests:**
+- Playbook execution workflow
+- Container management
+- SSH key generation
+- Error handling
+
+**Usage:**
+```bash
+bash tests/test_run_playbook.bash
+```
+
+### tests/README.md
+
+**Purpose:** Testing documentation and usage guide
+
+---
+
+## GitHub Directory
+
+### Overview
+
+**Purpose:** GitHub-specific configuration and CI/CD workflows
+
+**Location:** `ans_dev_sandbox_playbook/.github/`
+
+**Type:** GitHub Actions workflows and configuration
+
+### .github/workflows/molecule.yml
+
+**Purpose:** Automated Molecule testing across Python versions
+
+**Triggers:**
+- Push to `main` or `develop` branches
+- Pull requests to `main` or `develop`
+- Manual workflow dispatch
+
+**Matrix:**
+- Python versions: 3.10, 3.11, 3.12
+- Scenarios: default, localhost-only, with-linting
+
+**Steps:**
+1. Checkout code
+2. Set up Python
+3. Install dependencies from requirements.txt
+4. Create vault password file
+5. Run Molecule tests
+
+**Usage:** Runs automatically on push/PR
+
+### .github/workflows/unit-tests.yml
+
+**Purpose:** Automated unit testing for helper scripts
+
+**Jobs:**
+1. **bash-tests** — Tests for Bash scripts
+2. **python-tests** — Tests for Python utilities (DECRYPT_VAULTED_ITEMS.py)
+
+**Matrix:**
+- Python versions: 3.10, 3.11, 3.12
+
+**Steps:**
+- Run `test_activate_sandbox_env.bash`
+- Run `test_run_playbook.bash`
+- Run Python unit tests with unittest
+
+**Usage:** Runs automatically on push/PR
+
+### .github/.copilot-instructions.md
+
+**Purpose:** Development guidelines for GitHub Copilot
+
+**Content:** Project-specific coding standards and conventions
+
+**Related:** [Architecture - CI/CD](./Architecture#continuous-integration)
+
+---
+
 ## Helper Scripts
 
 ### ACTIVATE_SANDBOX_ENV.bash
@@ -612,39 +757,56 @@ python3 -m venv .venv
 ```
 ans_dev_sandbox_playbook/
 │
-├──  ansible.cfg                     # Ansible config
-├──  containerfile                   # Container definition
-├──  .gitignore                      # Git ignore rules
-├──  LICENSE                         # MIT License
-├──  README.md                       # Project README
+├── 📄 Configuration & Documentation
+│   ├── README.md                      # Project README
+│   ├── LICENSE                        # MIT License
+│   ├── requirements.txt               # Python dependencies
+│   ├── containerfile                  # Container definition
+│   └── .gitignore                     # Git ignore rules
 │
-├──  inventory/
+├── 📁 .github/                       # GitHub Actions & config
+│   ├── workflows/
+│   │   ├── molecule.yml               # Molecule test workflow
+│   │   └── unit-tests.yml             # Unit test workflow
+│   └── .copilot-instructions.md       # Dev guidelines
+│
+├── 📁 inventory/
 │   ├── main.yml                       # Inventory definition
 │   └── README.md                      # Inventory docs
 │
-├──  playbooks/
+├── 📁 playbooks/
 │   ├── sample_playbook.yml            # Main playbook
 │   └── README.md                      # Playbooks docs
 │
-├──  roles/
+├── 📁 roles/
 │   └── requirements.yml               # Role dependencies
 │
-├──  defaults/
+├── 📁 defaults/
 │   ├── main.yml                       # Default variables
 │   └── README.md                      # Defaults docs
 │
-├──  ACTIVATE_SANDBOX_ENV.bash       # Environment setup
-├──  RUN_PLAYBOOK.bash               # Automated runner
-├──  DECRYPT_VAULTED_ITEMS.py        # Vault helper
+├── 📁 molecule/                      # Molecule testing scenarios
+│   ├── default/                       # Full test with idempotence
+│   ├── localhost-only/                # Localhost tests
+│   └── with-linting/                  # Linting scenario
 │
-├──  .ansible/
+├── 📁 tests/                         # Unit tests
+│   ├── test_activate_sandbox_env.bash
+│   └── test_run_playbook.bash
+│
+├── 🔧 Helper Scripts
+│   ├── ACTIVATE_SANDBOX_ENV.bash      # Environment setup
+│   ├── RUN_PLAYBOOK.bash              # Automated runner
+│   ├── DECRYPT_VAULTED_ITEMS.py       # Vault helper
+│   └── test_DECRYPT_VAULTED_ITEMS.py  # Python unit tests
+│
+├── 📁 .ansible/                      # Runtime (not in repo)
 │   └── roles/
 │       └── ans_dev_sandbox_role/      # The actual role
 │
-├──  .github/
-│   └── .copilot-instructions.md       # Dev guidelines
-│
-└──  .git/                           # Git metadata
+└── 📁 .git/                          # Git metadata
+
+Note: No ansible.cfg file — all configuration via environment variables
 ```
 
 ---
@@ -653,7 +815,7 @@ ans_dev_sandbox_playbook/
 
 | File | Size | Impact |
 |------|------|--------|
-| ansible.cfg | ~500B | Minimal |
+| requirements.txt | ~300B | Minimal |
 | containerfile | ~1KB | Minimal |
 | inventory/main.yml | ~600B | Minimal |
 | sample_playbook.yml | ~500B | Minimal |
@@ -676,6 +838,7 @@ Before committing changes:
 | containerfile | [ ] Builds [ ] SSH works [ ] Minimal layers |
 | Scripts | [ ] Executable [ ] Tested [ ] Comments added |
 | Vault files | [ ] Encrypted [ ] Not in .gitignore [ ] Properly formatted |
+| Molecule scenarios | [ ] All tests pass [ ] Idempotence verified |
 
 ---
 
@@ -686,11 +849,13 @@ Before committing changes:
 ```bash
 # Backup script
 tar czf backup_$(date +%Y%m%d).tar.gz \
-  ansible.cfg \
+  requirements.txt \
   defaults/main.yml \
   inventory/main.yml \
   playbooks/ \
   roles/requirements.yml \
+  molecule/ \
+  tests/ \
   *.bash \
   *.py
 ```

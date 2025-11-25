@@ -749,7 +749,7 @@ ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -f 50
 # (set serial: 5 in play)
 
 # 4. Cache facts between runs
-# (configure in ansible.cfg)
+# (set ANSIBLE_CACHE_PLUGIN environment variables)
 
 # 5. Use local connection for localhost
 # (set ansible_connection: local in inventory)

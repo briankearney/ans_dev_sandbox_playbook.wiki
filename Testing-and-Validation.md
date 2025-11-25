@@ -10,10 +10,13 @@ This guide covers testing, validation, and verification practices for the **ans_
 
 1. [Syntax Validation](#syntax-validation)
 2. [Linting and Code Quality](#linting-and-code-quality)
-3. [Dry-Run Testing](#dry-run-testing)
-4. [Integration Testing](#integration-testing)
-5. [Debugging Techniques](#debugging-techniques)
-6. [Test Scenarios](#test-scenarios)
+3. [Molecule Testing](#molecule-testing)
+4. [Unit Testing](#unit-testing)
+5. [Dry-Run Testing](#dry-run-testing)
+6. [Integration Testing](#integration-testing)
+7. [GitHub Actions CI/CD](#github-actions-cicd)
+8. [Debugging Techniques](#debugging-techniques)
+9. [Test Scenarios](#test-scenarios)
 
 ---
 
@@ -169,6 +172,307 @@ echo "All validation passed!"
 
 ---
 
+## Molecule Testing
+
+### Overview
+
+**Molecule** is a testing framework designed to aid in the development and testing of Ansible roles and playbooks. This project includes three Molecule scenarios for comprehensive testing.
+
+**Key Benefits:**
+- Automated testing workflows
+- Idempotence verification
+- Multi-scenario testing
+- CI/CD integration
+- Repeatable test environments
+
+### Prerequisites
+
+```bash
+# Activate sandbox environment (installs Molecule automatically)
+source ACTIVATE_SANDBOX_ENV.bash
+
+# Verify Molecule installation
+molecule --version
+```
+
+### Test Scenarios
+
+#### 1. Default Scenario (`molecule/default/`)
+
+**Purpose:** Full test sequence with idempotence checking
+
+**Test Phases:**
+1. `dependency` — Install role dependencies via ansible-galaxy
+2. `syntax` — Validate playbook syntax
+3. `create` — Create test environment
+4. `prepare` — Set up test prerequisites
+5. `converge` — Execute the playbook
+6. `idempotence` — Verify playbook is idempotent (no changes on second run)
+7. `verify` — Run verification tasks
+8. `cleanup` — Clean up test artifacts
+9. `destroy` — Destroy test environment
+
+**Usage:**
+```bash
+# Run full test sequence
+molecule test -s default
+
+# Run specific steps for debugging
+molecule converge -s default         # Just run playbook
+molecule verify -s default           # Just verify
+molecule idempotence -s default      # Just check idempotence
+```
+
+**What it tests:**
+- Role installation from GitHub
+- Playbook execution
+- Variable handling
+- Idempotence (critical for Ansible best practices)
+- System state validation
+
+#### 2. Localhost-Only Scenario (`molecule/localhost-only/`)
+
+**Purpose:** Validate localhost connection configuration
+
+**Test Focus:**
+- `ansible_connection: local` configuration
+- `ansible_python_interpreter: auto_silent` detection
+- Fact gathering on localhost
+- Connection type validation
+
+**Usage:**
+```bash
+molecule test -s localhost-only
+```
+
+#### 3. With-Linting Scenario (`molecule/with-linting/`)
+
+**Purpose:** Testing scenario with linting validation
+
+**Note:** Molecule ≥25 removed built-in lint command, so linting is now run separately.
+
+**Usage:**
+```bash
+# Run the scenario
+molecule test -s with-linting
+
+# Run linting separately
+yamllint .
+ansible-lint playbooks/ molecule/
+```
+
+### Molecule Workflow
+
+```mermaid
+graph LR
+    A[molecule test] --> B[dependency]
+    B --> C[syntax]
+    C --> D[create]
+    D --> E[prepare]
+    E --> F[converge]
+    F --> G[idempotence]
+    G --> H[verify]
+    H --> I[cleanup]
+    I --> J[destroy]
+    
+    style A fill:#e1f5ff
+    style F fill:#c8e6c9
+    style G fill:#fff3e0
+    style H fill:#f3e5f5
+    style J fill:#ffebee
+```
+
+### Step-by-Step Testing
+
+For debugging and development, run Molecule steps individually:
+
+```bash
+# 1. Install dependencies
+molecule dependency
+
+# 2. Check syntax
+molecule syntax
+
+# 3. Create test environment
+molecule create
+
+# 4. Prepare environment
+molecule prepare
+
+# 5. Run the playbook
+molecule converge
+
+# 6. Check if playbook is idempotent
+molecule idempotence
+
+# 7. Run verification tests
+molecule verify
+
+# 8. View test environment
+molecule list
+
+# 9. Destroy when done
+molecule destroy
+```
+
+### Configuration Files
+
+#### molecule.yml
+
+Defines the scenario configuration:
+
+```yaml
+---
+dependency:
+  name: galaxy
+  options:
+    requirements-file: roles/requirements.yml
+driver:
+  name: delegated
+platforms:
+  - name: instance
+provisioner:
+  name: ansible
+  playbooks:
+    converge: converge.yml
+    prepare: prepare.yml
+    verify: verify.yml
+verifier:
+  name: ansible
+```
+
+#### converge.yml
+
+The playbook that Molecule executes:
+
+```yaml
+---
+- name: Converge
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Include playbook
+      ansible.builtin.import_playbook: ../../playbooks/sample_playbook.yml
+```
+
+### Molecule in CI/CD
+
+The project includes automated Molecule testing via GitHub Actions:
+
+```bash
+# See workflow configuration
+cat .github/workflows/molecule.yml
+
+# Matrix testing across:
+# - Python 3.10, 3.11, 3.12
+# - All three scenarios (default, localhost-only, with-linting)
+```
+
+### Troubleshooting Molecule
+
+**Issue:** `molecule: command not found`
+```bash
+# Solution: Activate environment
+source ACTIVATE_SANDBOX_ENV.bash
+molecule --version
+```
+
+**Issue:** Role not found during dependency phase
+```bash
+# Solution: Check roles/requirements.yml
+cat roles/requirements.yml
+
+# Force role installation
+ansible-galaxy install -r roles/requirements.yml --roles-path roles --force
+```
+
+**Issue:** Idempotence test fails
+```bash
+# Solution: Check for non-idempotent tasks
+# Tasks should not change on second run
+# Common causes:
+# - command/shell without changed_when
+# - Missing creates parameter on file tasks
+# - Time-based or random values
+```
+
+### Best Practices
+
+1. **Always test idempotence** - Run `molecule test` not just `molecule converge`
+2. **Use verify.yml** - Add assertions to verify expected state
+3. **Test multiple scenarios** - Don't rely on just one scenario
+4. **Run locally before pushing** - Catch issues before CI/CD
+5. **Keep scenarios simple** - Each scenario should test one aspect
+
+---
+
+## Unit Testing
+
+### Bash Script Tests
+
+The project includes comprehensive unit tests for helper scripts.
+
+#### test_activate_sandbox_env.bash
+
+**Tests:**
+- Python version selection (newest < 3.14)
+- Directory resolution with symlinks
+- Virtual environment creation
+- Environment variable configuration
+
+**Usage:**
+```bash
+bash tests/test_activate_sandbox_env.bash
+
+# Expected output:
+# ✓ Test 1: Python version selection
+# ✓ Test 2: Directory resolution
+# ✓ Test 3: Environment setup
+# All tests passed!
+```
+
+#### test_run_playbook.bash
+
+**Tests:**
+- Playbook execution workflow
+- Container management
+- SSH key generation
+- Error handling
+
+**Usage:**
+```bash
+bash tests/test_run_playbook.bash
+```
+
+### Python Unit Tests
+
+#### test_DECRYPT_VAULTED_ITEMS.py
+
+**Tests:**
+- Vault content extraction from YAML files
+- Vault decryption (mocked)
+- Base64 decoding functionality
+- Output formatting with/without syntax highlighting
+
+**Usage:**
+```bash
+# Run all tests
+python3 -m unittest test_DECRYPT_VAULTED_ITEMS.py
+
+# Run with verbose output
+python3 -m unittest -v test_DECRYPT_VAULTED_ITEMS.py
+
+# Expected output:
+# test_base64_decode ... ok
+# test_extract_vault_content ... ok
+# test_vault_decrypt ... ok
+# ----------------------------------------------------------------------
+# Ran 3 tests in 0.012s
+# OK
+```
+
+---
+
 ## Dry-Run Testing
 
 ### Check Mode (Dry-Run)
@@ -232,6 +536,220 @@ Some modules work differently or not at all in check mode:
     - name: Validation failed
       fail:
         msg: "Configuration validation failed"
+```
+
+---
+
+## GitHub Actions CI/CD
+
+### Overview
+
+The project includes automated testing via GitHub Actions with two workflows that run on every push and pull request.
+
+### Workflow 1: Molecule Tests
+
+**File:** `.github/workflows/molecule.yml`
+
+**Purpose:** Run Molecule tests across multiple Python versions and scenarios
+
+**Triggers:**
+- Push to `main` or `develop` branches
+- Pull requests to `main` or `develop`  
+- Manual workflow dispatch
+
+**Test Matrix:**
+```yaml
+python-version: ["3.10", "3.11", "3.12"]
+scenario: [default, localhost-only, with-linting]
+```
+
+**Total Test Combinations:** 9 (3 Python versions × 3 scenarios)
+
+**Workflow Steps:**
+1. Checkout repository code
+2. Set up Python (specified version)
+3. Install dependencies from `requirements.txt`
+4. Create vault password file
+5. Display versions (Python, Ansible, Molecule)
+6. Run Molecule test for specified scenario
+7. Upload test logs on failure
+
+**View Results:**
+```bash
+# Check status badges in README.md
+# Visit: https://github.com/briankearney/ans_dev_sandbox_playbook/actions
+```
+
+**Sample Configuration:**
+```yaml
+name: Molecule Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  molecule:
+    name: Molecule Test - ${{ matrix.scenario }} (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+        scenario: [default, localhost-only, with-linting]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run Molecule tests
+        run: molecule test -s ${{ matrix.scenario }}
+```
+
+### Workflow 2: Unit Tests
+
+**File:** `.github/workflows/unit-tests.yml`
+
+**Purpose:** Run unit tests for Bash and Python helper scripts
+
+**Jobs:**
+
+#### Job 1: Bash Script Tests
+- Tests `ACTIVATE_SANDBOX_ENV.bash`
+- Tests `RUN_PLAYBOOK.bash`
+- Runs across Python 3.10, 3.11, 3.12
+
+#### Job 2: Python Script Tests
+- Tests `DECRYPT_VAULTED_ITEMS.py`
+- Unit tests with Python's unittest framework
+- Runs across Python 3.10, 3.11, 3.12
+
+**Total Test Combinations:** 6 (3 Python versions × 2 test suites)
+
+**Sample Configuration:**
+```yaml
+name: Unit Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  bash-tests:
+    name: Bash Script Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      
+      - name: Run Bash tests
+        run: |
+          bash tests/test_activate_sandbox_env.bash
+          bash tests/test_run_playbook.bash
+  
+  python-tests:
+    name: Python Unit Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run Python unit tests
+        run: python3 -m unittest -v test_DECRYPT_VAULTED_ITEMS.py
+```
+
+### CI/CD Best Practices
+
+1. **Matrix Testing**
+   - Tests across Python 3.10, 3.11, 3.12
+   - Ensures compatibility with multiple Python versions
+   - Catches version-specific issues early
+
+2. **Fail-Fast Strategy**
+   - Set to `false` to run all matrix combinations
+   - Provides complete picture of test failures
+   - Don't stop on first failure
+
+3. **Caching**
+   - Pip cache enabled for faster workflow runs
+   - Reduces workflow execution time
+   - Saves GitHub Actions minutes
+
+4. **Artifact Upload**
+   - Test logs uploaded on failure
+   - Helps debug CI/CD issues
+   - Retained for 90 days by default
+
+### Viewing CI/CD Results
+
+```bash
+# 1. Visit GitHub Actions tab
+https://github.com/briankearney/ans_dev_sandbox_playbook/actions
+
+# 2. Check README badges for quick status
+# Badges show: passing, failing, or unknown
+
+# 3. Click on specific workflow run for details
+
+# 4. Download artifacts if tests failed
+```
+
+### Running Locally Before Push
+
+```bash
+# Run the same tests locally before pushing
+
+# 1. Activate environment
+source ACTIVATE_SANDBOX_ENV.bash
+
+# 2. Run Molecule tests
+molecule test -s default
+molecule test -s localhost-only
+molecule test -s with-linting
+
+# 3. Run unit tests
+bash tests/test_activate_sandbox_env.bash
+bash tests/test_run_playbook.bash
+python3 -m unittest -v test_DECRYPT_VAULTED_ITEMS.py
+
+# 4. Run linting
+yamllint .
+ansible-lint playbooks/ molecule/
 ```
 
 ---
@@ -402,13 +920,8 @@ ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
 # Enable detailed logging
 export ANSIBLE_DEBUG=True
 
-# Set log file
-export ANSIBLE_LOG_PATH=./debug.log
-
-# Or in ansible.cfg
-[defaults]
-log_path = ./ansible.log
-debug = true
+# Set log file (already set by ACTIVATE_SANDBOX_ENV.bash)
+export ANSIBLE_LOG_PATH=./ansible.log
 
 # View logs
 tail -f ansible.log

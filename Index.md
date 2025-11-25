@@ -50,8 +50,8 @@
 **Best for:** New users, first-time setup
 
 **Prerequisites section covers:**
-- Ansible 2.9+
-- Python 3.8+
+- ansible-core >= 2.14
+- Python >= 3.10, < 3.14
 - Git
 - Docker/Podman (optional)
 - Bash shell
@@ -93,11 +93,11 @@
 
 ---
 
-### ️ [Configuration Guide](./Configuration)
+### ⚙️ [Configuration Guide](./Configuration)
 **What:** Inventory, variables, and customization  
 **Length:** ~4000 words  
 **Sections:**
-- Ansible configuration (ansible.cfg)
+- Environment-based configuration (no ansible.cfg)
 - Inventory structure and groups
 - Variables and precedence
 - Default variables location
@@ -109,7 +109,7 @@
 **Best for:** Customizing setup, adding hosts, managing variables
 
 **Configuration areas:**
-- ansible.cfg settings
+- Environment variable settings
 - Inventory organization
 - Host and group variables
 - Variable precedence (9 levels!)
@@ -396,18 +396,21 @@
 **Best for:** Understanding each file, making changes
 
 **Files documented:**
-1. ansible.cfg
-2. containerfile
-3. .gitignore
-4. LICENSE
-5. README.md
-6. inventory/main.yml
-7. inventory/README.md
-8. playbooks/sample_playbook.yml
-9. playbooks/README.md
-10. roles/requirements.yml
-11. defaults/main.yml
-12. defaults/README.md
+1. ACTIVATE_SANDBOX_ENV.bash
+2. RUN_PLAYBOOK.bash
+3. DECRYPT_VAULTED_ITEMS.py
+4. containerfile
+5. requirements.txt
+6. .gitignore
+7. LICENSE
+8. README.md
+9. inventory/main.yml
+10. playbooks/sample_playbook.yml
+11. roles/requirements.yml
+12. defaults/main.yml
+13. molecule/ scenarios
+14. tests/ unit tests
+15. .github/workflows/
 13. ACTIVATE_SANDBOX_ENV.bash
 14. RUN_PLAYBOOK.bash
 15. DECRYPT_VAULTED_ITEMS.py

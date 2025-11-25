@@ -35,7 +35,7 @@ graph TB
         Playbooks[" Playbooks<br/>(.yml files)"]
         Roles[" Roles<br/>(Galaxy/GitHub)"]
         Defaults[" Defaults<br/>(variables)"]
-        Config["️ ansible.cfg"]
+        EnvVars["⚙️ Environment<br/>Variables"]
     end
     
     subgraph "Execution Targets"
@@ -56,7 +56,7 @@ graph TB
     AnsibleBin -->|reads| Playbooks
     AnsibleBin -->|reads| Roles
     AnsibleBin -->|reads| Defaults
-    AnsibleBin -->|reads| Config
+    AnsibleBin -->|reads| EnvVars
     AnsibleBin -->|reads| Vault
     
     AnsibleBin -->|executes on| Localhost
@@ -86,7 +86,7 @@ graph TB
 ### 1. Ansible Engine
 **Role:** Core orchestration and automation execution  
 **Entry Point:** `ansible-playbook` command  
-**Configuration:** Controlled by `ansible.cfg` and environment variables
+**Configuration:** Controlled by environment variables set in `ACTIVATE_SANDBOX_ENV.bash`
 
 ### 2. Playbooks
 **Purpose:** Define plays (tasks executed on hosts)  
@@ -195,27 +195,41 @@ sequenceDiagram
 ```
 ans_dev_sandbox_playbook/
 │
-├──  Configuration Files
-│   ├── ansible.cfg                    # Ansible configuration
+├── 📁 .github/                      # GitHub Actions workflows
+│   └── workflows/
+│       ├── molecule.yml               # Molecule test matrix
+│       └── unit-tests.yml             # Unit test matrix
+│
+├── 📄 Configuration Files
 │   ├── containerfile                  # Docker/Podman image def
+│   ├── requirements.txt               # Python dependencies
 │   └── .gitignore                     # Git ignore rules
 │
-├──  inventory/                      # Ansible inventory
+├── 📁 inventory/                    # Ansible inventory
 │   ├── main.yml                       # Host and group definitions
 │   └── README.md                      # Inventory documentation
 │
-├──  playbooks/                      # Ansible playbooks
+├── 📁 playbooks/                    # Ansible playbooks
 │   ├── sample_playbook.yml            # Main playbook
 │   └── README.md                      # Playbook docs
 │
-├──  roles/                          # Ansible roles
+├── 📁 roles/                        # Ansible roles
 │   └── requirements.yml               # Galaxy role requirements
 │
-├──  defaults/                       # Default variables
+├── 📁 defaults/                     # Default variables
 │   ├── main.yml                       # Variable definitions
 │   └── README.md                      # Variables documentation
 │
-├──  Helper Scripts
+├── 📁 molecule/                     # Molecule testing scenarios
+│   ├── default/                       # Full test with idempotence
+│   ├── localhost-only/                # Localhost-only tests
+│   └── with-linting/                  # Linting scenario
+│
+├── 📁 tests/                        # Unit tests
+│   ├── test_activate_sandbox_env.bash
+│   └── test_run_playbook.bash
+│
+├── 🔧 Helper Scripts
 │   ├── ACTIVATE_SANDBOX_ENV.bash      # Environment activator
 │   ├── RUN_PLAYBOOK.bash              # Playbook runner
 │   └── DECRYPT_VAULTED_ITEMS.py       # Vault decryption tool
@@ -347,9 +361,12 @@ all:
 ### Configuration Directory (`/`)
 - **Purpose:** Project root and configuration
 - **Key Files:**
-  - `ansible.cfg` — Ansible settings
+  - `ACTIVATE_SANDBOX_ENV.bash` — Environment configuration
   - `containerfile` — Container build recipe
+  - `requirements.txt` — Python dependencies
   - `.gitignore` — Git exclusions
+
+**Note:** This project does not use `ansible.cfg`. All configuration is done via environment variables.
 
 ### Inventory Directory (`/inventory`)
 - **Purpose:** Define hosts and groups
@@ -503,7 +520,7 @@ graph LR
 
 ### Caching
 - **Fact caching:** Can be enabled to speed up repeated runs
-- **Control:** Set in `ansible.cfg`
+- **Control:** Set via environment variables (e.g., `ANSIBLE_CACHE_PLUGIN`, `ANSIBLE_CACHE_PLUGIN_CONNECTION`)
 
 ### Network Efficiency
 - **Local connection:** Fastest (no SSH overhead)

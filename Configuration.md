@@ -18,67 +18,76 @@ This guide explains how to configure and customize the **ans_dev_sandbox_playboo
 
 ## Ansible Configuration
 
-### `ansible.cfg` Overview
+### Configuration Philosophy: No `ansible.cfg`
 
-The `ansible.cfg` file is the master configuration file that controls Ansible's behavior. It's located in the project root.
+**Important:** This project intentionally does **not** include an `ansible.cfg` file. In enterprise environments (Fortune 100 companies, government agencies), configuration files like `ansible.cfg` are often prohibited by security policies due to concerns about:
+- Unauthorized configuration changes
+- Security policy bypasses
+- Audit trail gaps
+- Configuration drift across teams
 
-**Key Configuration Areas:**
+Instead, this repository uses **environment variables** exclusively for configuration.
 
-```ini
-[defaults]
-# Path where Ansible looks for roles
-roles_path = ./roles
+### Environment-Based Configuration
 
-# Inventory file location
-inventory = inventory/main.yml
+All Ansible configuration is managed through environment variables set by `ACTIVATE_SANDBOX_ENV.bash`. This approach provides:
+- ✅ **Enterprise compatibility** - Works in environments that prohibit `ansible.cfg`
+- ✅ **Explicit configuration** - All settings visible in one script
+- ✅ **Session isolation** - Settings only apply to the current shell session
+- ✅ **Easy auditing** - Configuration changes tracked in version control
+- ✅ **No side effects** - Doesn't modify global Ansible behavior
 
-# Logging
-log_path = ./ansible.log
+### Key Environment Variables
 
-# Behavior
-# (other settings managed automatically)
-
-[privilege_escalation]
-# (privilege escalation settings if needed)
-```
-
-### Configuration Search Order
-
-Ansible looks for `ansible.cfg` in this order (first found wins):
-1. `ANSIBLE_CONFIG` environment variable
-2. `./ansible.cfg` (current working directory)
-3. `~/.ansible.cfg` (user home)
-4. `/etc/ansible/ansible.cfg` (system-wide)
-
-### View Current Configuration
+The `ACTIVATE_SANDBOX_ENV.bash` script sets these critical environment variables:
 
 ```bash
-# Display the effective ansible.cfg
-ansible-config view
+# Core Ansible configuration
+export ANSIBLE_ROLES_PATH=roles
+export ANSIBLE_LOG_PATH=./ansible.log
+export ANSIBLE_VAULT_PASSWORD_FILE="$PLAYBOOK_PATH/vault-pw.txt"
 
-# Show all settings and their sources
+# Callback and output configuration
+export ANSIBLE_DISPLAY_ARGS_TO_STDOUT=false
+export ANSIBLE_CALLBACKS_ENABLED='profile_tasks'
+export ANSIBLE_LOAD_CALLBACK_PLUGINS=true
+export ANSIBLE_CALLBACK_RESULT_FORMAT=yaml
+
+# Plugin paths
+export ANSIBLE_FILTER_PLUGINS=plugins
+export ANSIBLE_LIBRARY=library
+```
+
+### Viewing Current Configuration
+
+```bash
+# Display all effective Ansible settings
 ansible-config dump
+
+# Show only environment variables
+env | grep ANSIBLE
+
+# View playbook path and key variables
+echo "Playbook path: $PLAYBOOK_PATH"
+echo "Roles path: $ANSIBLE_ROLES_PATH"
+echo "Log path: $ANSIBLE_LOG_PATH"
 ```
 
-### Environment Variables
+### Customizing Configuration
 
-Environment variables override `ansible.cfg` settings:
+To customize Ansible behavior, either:
 
+**Option 1: Modify ACTIVATE_SANDBOX_ENV.bash** (Recommended)
 ```bash
-# Set roles path
-export ANSIBLE_ROLES_PATH=./roles
+# Add your custom exports to the script
+export ANSIBLE_FORKS=20
+export ANSIBLE_TIMEOUT=30
+```
 
-# Set inventory
-export ANSIBLE_INVENTORY=inventory/main.yml
-
-# Enable detailed logging
-export ANSIBLE_DEBUG=True
-
-# Increase verbosity
-export ANSIBLE_VERBOSITY=2
-
-# Set vault password file
-export ANSIBLE_VAULT_PASSWORD_FILE=./vault-pw.txt
+**Option 2: Set after activation**
+```bash
+source ACTIVATE_SANDBOX_ENV.bash
+export ANSIBLE_FORKS=20
 ```
 
 ---
@@ -96,8 +105,11 @@ Inventory is a file (or directory) that defines:
 ### Inventory File Location
 
 ```bash
-# Default location (as configured in ansible.cfg)
+# Default location
 inventory/main.yml
+
+# Specify inventory when running playbooks
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml
 
 # Use alternative inventory
 ansible-playbook -i custom_inventory.yml playbooks/sample_playbook.yml

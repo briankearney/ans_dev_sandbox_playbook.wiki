@@ -65,24 +65,32 @@ For detailed setup instructions, see the **[Getting Started](./Getting-Started)*
 
 ```
 ans_dev_sandbox_playbook/
-├── defaults/                   # Default playbook variables
+├── .github/                   # GitHub Actions CI/CD workflows
+│   └── workflows/             # Automated testing workflows
+├── defaults/                  # Default playbook variables
 │   ├── main.yml               # Variable definitions
 │   └── README.md              # Defaults documentation
 ├── inventory/                 # Ansible inventory
 │   ├── main.yml               # Host and group definitions
 │   └── README.md              # Inventory documentation
+├── molecule/                  # Molecule testing scenarios
+│   ├── default/               # Full test sequence with idempotence
+│   ├── localhost-only/        # Localhost connection tests
+│   └── with-linting/          # Linting scenario
 ├── playbooks/                 # Ansible playbooks
 │   ├── sample_playbook.yml    # Example playbook using the role
 │   └── README.md              # Playbook documentation
 ├── roles/                     # Ansible roles directory
 │   └── requirements.yml       # Role dependencies (ansible-galaxy)
+├── tests/                     # Unit tests for helper scripts
 ├── ACTIVATE_SANDBOX_ENV.bash  # Environment setup script
 ├── RUN_PLAYBOOK.bash          # Automated playbook runner
 ├── DECRYPT_VAULTED_ITEMS.py   # Vault decryption helper
-├── ansible.cfg                # Ansible configuration
 ├── containerfile              # Docker/Podman build definition
+├── requirements.txt           # Python dependencies
 └── README.md                  # Project README
 
+Note: No ansible.cfg file — all configuration via environment variables
 ```
 
 ---
@@ -184,7 +192,7 @@ This project is licensed under the **MIT License** — see the `LICENSE` file in
 
 **Last Updated:** November 2024  
 **Documentation Version:** 1.0  
-**Compatible With:** Ansible 2.9+, Python 3.8+
+**Compatible With:** ansible-core >= 2.14, Python >= 3.10 (< 3.14)
 
 ---
 

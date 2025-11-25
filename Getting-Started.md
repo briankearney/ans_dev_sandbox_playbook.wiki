@@ -24,9 +24,11 @@ This guide provides a complete walkthrough for setting up and running the **ans_
 Before beginning, ensure you have the following installed:
 
 ### Required
-- **Ansible** (2.9 or newer; 2.14+ recommended)
+- **Ansible** (ansible-core >= 2.14 recommended)
   - Install: `pip install ansible` or `apt install ansible`
-- **Python** (3.8 or newer)
+- **Python** (>= 3.10, < 3.14)
+  - The activation script automatically selects the newest available Python version
+  - Tested with Python 3.10, 3.11, 3.12, 3.13
   - Install: `apt install python3` or `brew install python3`
 - **Git** (for version control)
   - Install: `apt install git` or `brew install git`
@@ -35,7 +37,7 @@ Before beginning, ensure you have the following installed:
 ### Optional but Recommended
 - **Docker** or **Podman** (for containerized test targets)
 - **ansible-lint** & **yamllint** (for code validation)
-- **Virtual environment** (conda, venv) for Python isolation
+- **Molecule** (for testing - installed automatically via requirements.txt)
 
 ### Check Your System
 
@@ -43,14 +45,16 @@ Before beginning, ensure you have the following installed:
 # Verify Ansible installation
 ansible --version
 
-# Verify Python
+# Verify Python version (should be >= 3.10, < 3.14)
 python3 --version
 
 # Verify Git
 git --version
 ```
 
-Expected output should show version numbers (2.9+ for Ansible, 3.8+ for Python).
+Expected output should show version numbers:
+- ansible-core >= 2.14
+- Python >= 3.10, < 3.14
 
 ---
 
@@ -69,7 +73,7 @@ cd ans_dev_sandbox_playbook
 ls -la
 ```
 
-You should see files like `ansible.cfg`, `playbooks/`, `inventory/`, `roles/`, etc.
+You should see directories like `playbooks/`, `inventory/`, `roles/`, `molecule/`, `tests/`, etc.
 
 ### Step 2: Set Up Virtual Environment (Recommended)
 
@@ -312,11 +316,14 @@ ansible-galaxy collection install ansible.posix
 
 ## Understanding Key Files
 
-### `ansible.cfg`
-Global Ansible configuration. Specifies:
-- Role search paths
-- Inventory location
-- Defaults for playbook behavior
+### `ACTIVATE_SANDBOX_ENV.bash`
+Environment setup script that:
+- Creates and activates Python virtual environment
+- Sets Ansible configuration via environment variables
+- Installs Python dependencies from requirements.txt
+- Provides isolated, session-scoped configuration
+
+**Note:** This project does not use `ansible.cfg`. All configuration is done via environment variables.
 
 ### `inventory/main.yml`
 Defines hosts and groups:

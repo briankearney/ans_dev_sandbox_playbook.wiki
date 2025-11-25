@@ -664,9 +664,8 @@ servers:
 # Increase to 20
 ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -f 20
 
-# Or set in ansible.cfg
-[defaults]
-forks = 20
+# Or set via environment variable
+export ANSIBLE_FORKS=20
 ```
 
 #### 2. Skip Fact Gathering
@@ -684,12 +683,11 @@ forks = 20
 
 #### 3. Use Fact Caching
 
-```ini
-# In ansible.cfg
-[defaults]
-fact_caching = jsonfile
-fact_caching_connection = /tmp/ansible_facts
-fact_caching_timeout = 3600  # Cache for 1 hour
+```bash
+# Set via environment variables
+export ANSIBLE_CACHE_PLUGIN=jsonfile
+export ANSIBLE_CACHE_PLUGIN_CONNECTION=/tmp/ansible_facts
+export ANSIBLE_CACHE_PLUGIN_TIMEOUT=3600  # Cache for 1 hour
 ```
 
 #### 4. Use Serial for Rolling Updates
