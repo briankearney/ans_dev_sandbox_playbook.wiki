@@ -116,7 +116,7 @@ Note: No ansible.cfg file — all configuration via environment variables
 Before you begin, ensure you have:
 
 - **Ansible** 2.9+ (recommended: 2.14+)
-- **Python** 3.8+
+- **Python** 3.10+
 - **Git** for version control
 - **Docker** or **Podman** (optional, for containerized targets)
 - **Bash** shell
