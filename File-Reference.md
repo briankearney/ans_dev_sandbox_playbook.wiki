@@ -512,7 +512,7 @@ bash tests/test_run_playbook.bash
 - Manual workflow dispatch
 
 **Matrix:**
-- Python versions: 3.10, 3.11, 3.12
+- Python versions: 3.10, 3.11, 3.12, 3.13, 3.14
 - Scenarios: default, localhost-only, with-linting
 
 **Steps:**
@@ -533,7 +533,7 @@ bash tests/test_run_playbook.bash
 2. **python-tests** — Tests for Python utilities (DECRYPT_VAULTED_ITEMS.py)
 
 **Matrix:**
-- Python versions: 3.10, 3.11, 3.12
+- Python versions: 3.10, 3.11, 3.12, 3.13, 3.14
 
 **Steps:**
 - Run `test_activate_sandbox_env.bash`

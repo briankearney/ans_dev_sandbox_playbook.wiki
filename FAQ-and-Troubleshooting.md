@@ -192,12 +192,12 @@ ERROR    Verifier tests failed
 **Solution:**
 
 The `ACTIVATE_SANDBOX_ENV.bash` script automatically handles this issue by:
-1. Selecting Python 3.10-3.12 (excludes 3.13+)
+1. Selecting Python >3.9 and <3.15 (typically 3.10–3.14)
 2. Uninstalling `pytest-ansible` after installing requirements
 
 **Manual Fix (if needed):**
 ```bash
-# 1. Ensure you're using Python 3.10-3.12
+# 1. Ensure you're using Python >3.9 and <3.15
 python --version
 
 # 2. Recreate virtual environment with correct Python version
@@ -238,7 +238,7 @@ molecule verify -s default
 **References:**
 - Issue reported: December 3, 2025
 - Python versions affected: 3.12+ (argparse strictness), 3.13+ (additional incompatibilities)
-- Recommended Python versions: 3.10, 3.11, or 3.12
+- Recommended Python versions: 3.10–3.14
 
 ---
 
@@ -267,16 +267,16 @@ ansible --version
 **Symptoms:** 
 - `molecule: command not found` after creating virtual environment
 - pytest plugin conflicts
-- Virtual environment created with Python 3.13 or 3.14+
+- Virtual environment created with an unsupported Python (>= 3.15 or <= 3.9)
 
-**Cause:** The project requires Python 3.10-3.12 due to pytest plugin compatibility issues. Python 3.13+ has breaking changes in argparse and plugin loading that cause conflicts.
+**Cause:** The project supports Python >3.9 and <3.15. Using 3.15+ or <=3.9 may cause environment or plugin incompatibilities.
 
 **Solution:**
 ```bash
 # 1. Check available Python versions
 ls -1 /usr/bin/python3* | sort -V
 
-# 2. Ensure Python 3.10, 3.11, or 3.12 is installed
+# 2. Ensure Python 3.10–3.14 is installed
 # Ubuntu/Debian:
 sudo apt install python3.12 python3.12-venv
 
@@ -292,13 +292,13 @@ rm -rf .venv
 source ACTIVATE_SANDBOX_ENV.bash
 
 # 4. Verify correct Python version is being used
-python --version  # Should show 3.10.x, 3.11.x, or 3.12.x
+python --version  # Should show a version between 3.10.x and 3.14.x
 ```
 
 **How the Auto-Selection Works:**
 The `ACTIVATE_SANDBOX_ENV.bash` script automatically:
 1. Scans `/usr/bin/`, `/usr/local/bin/`, `/opt/*/bin/` for Python interpreters
-2. Parses semantic versions and selects the newest version < 3.13.0
+2. Parses semantic versions and selects the newest version < 3.15.0
 3. Creates virtual environment with the selected interpreter
 4. Falls back to `python3` in PATH if no suitable candidates are found
 

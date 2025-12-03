@@ -489,7 +489,7 @@ The project includes automated Molecule testing via GitHub Actions:
 cat .github/workflows/molecule.yml
 
 # Matrix testing across:
-# - Python 3.10, 3.11, 3.12
+# - Python 3.10–3.14
 # - All three scenarios (default, localhost-only, with-linting)
 ```
 
@@ -684,11 +684,11 @@ The project includes automated testing via GitHub Actions with two workflows tha
 
 **Test Matrix:**
 ```yaml
-python-version: ["3.10", "3.11", "3.12"]
+python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
 scenario: [default, localhost-only, with-linting]
 ```
 
-**Total Test Combinations:** 9 (3 Python versions × 3 scenarios)
+**Total Test Combinations:** 15 (5 Python versions × 3 scenarios)
 
 **Workflow Steps:**
 1. Checkout repository code
@@ -723,7 +723,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         scenario: [default, localhost-only, with-linting]
     
     steps:
@@ -754,14 +754,14 @@ jobs:
 #### Job 1: Bash Script Tests
 - Tests `ACTIVATE_SANDBOX_ENV.bash`
 - Tests `RUN_PLAYBOOK.bash`
-- Runs across Python 3.10, 3.11, 3.12
+- Runs across Python 3.10–3.14
 
 #### Job 2: Python Script Tests
 - Tests `DECRYPT_VAULTED_ITEMS.py`
 - Unit tests with Python's unittest framework
 - Runs across Python 3.10, 3.11, 3.12
 
-**Total Test Combinations:** 6 (3 Python versions × 2 test suites)
+**Total Test Combinations:** 10 (5 Python versions × 2 test suites)
 
 **Sample Configuration:**
 ```yaml
@@ -779,7 +779,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     
     steps:
       - name: Checkout code
@@ -800,7 +800,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     
     steps:
       - name: Checkout code
@@ -821,7 +821,7 @@ jobs:
 ### CI/CD Best Practices
 
 1. **Matrix Testing**
-   - Tests across Python 3.10, 3.11, 3.12
+  - Tests across Python 3.10–3.14
    - Ensures compatibility with multiple Python versions
    - Catches version-specific issues early
 

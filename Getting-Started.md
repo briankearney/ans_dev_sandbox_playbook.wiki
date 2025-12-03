@@ -28,7 +28,7 @@ Before beginning, ensure you have the following installed:
   - Install: `pip install ansible` or `apt install ansible`
 - **Python** (>= 3.10, < 3.14)
   - The activation script automatically selects the newest available Python version
-  - Tested with Python 3.10, 3.11, 3.12, 3.13
+  - Tested with Python 3.10–3.14
   - Install: `apt install python3` or `brew install python3`
 - **Git** (for version control)
   - Install: `apt install git` or `brew install git`
