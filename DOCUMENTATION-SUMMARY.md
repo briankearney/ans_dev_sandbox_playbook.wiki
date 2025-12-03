@@ -537,6 +537,55 @@ All files are in: `/home/administrator/Documents/GitHub/ans_dev_sandbox_playbook
 
 ---
 
+##  Recent Updates
+
+### December 3, 2025 - Critical Fix: Molecule Verify pytest Plugin Conflict
+
+**Issue Resolved:** `molecule verify` was failing with `argparse.ArgumentError` due to conflicting pytest plugins.
+
+**Changes Made:**
+
+1. **Python Version Requirement Updated**
+   - Changed from Python 3.10-3.13 to **Python 3.10-3.12**
+   - Excludes Python 3.13+ due to pytest plugin incompatibilities
+   - Updated `ACTIVATE_SANDBOX_ENV.bash` to auto-select compatible version
+
+2. **pytest-ansible Plugin Removed**
+   - Automatically uninstalled during environment setup
+   - Resolves conflict with `pytest-testinfra` (both register `--ansible-inventory`)
+   - No functional impact - only `pytest-testinfra` needed for Molecule verify
+
+3. **Documentation Updates**
+   - Added comprehensive troubleshooting section in [FAQ and Troubleshooting](./FAQ-and-Troubleshooting.md)
+   - Enhanced [Testing and Validation](./Testing-and-Validation.md) with pytest-testinfra details
+   - Updated `.github/copilot-instructions.md` with troubleshooting context
+   - Created `docs/TROUBLESHOOTING.md` in main repository
+   - Updated `pytest.ini` with explanatory comments
+   - Created `constraints.txt` to document excluded packages
+
+4. **Files Modified**
+   - `ACTIVATE_SANDBOX_ENV.bash` - Auto-removes pytest-ansible
+   - `requirements.txt` - Added documentation about the conflict
+   - `pytest.ini` - Updated with explanatory comment
+   - `wiki/FAQ-and-Troubleshooting.md` - Added new issue section
+   - `wiki/Testing-and-Validation.md` - Added pytest-testinfra section
+   - `.github/copilot-instructions.md` - Updated troubleshooting tips
+
+**Verification:**
+```bash
+# All tests passing with Python 3.12
+molecule verify -s default        # ✅ 8 tests passed
+molecule verify -s localhost-only # ✅ 8 tests passed
+pytest --version                  # ✅ Works without conflicts
+```
+
+**User Impact:**
+- New virtual environments automatically get the fix
+- Existing environments: run `source ACTIVATE_SANDBOX_ENV.bash` after pulling updates
+- If issues persist: `deactivate && rm -rf .venv && source ACTIVATE_SANDBOX_ENV.bash`
+
+---
+
 ##  Documentation Complete!
 
 The comprehensive GitHub wiki documentation for `ans_dev_sandbox_playbook` is now complete and ready for publication. All documentation follows best practices, is fully indexed, cross-referenced, and includes extensive diagrams and examples.
@@ -546,5 +595,6 @@ The comprehensive GitHub wiki documentation for `ans_dev_sandbox_playbook` is no
 ---
 
 *Documentation created: November 18, 2024*  
+*Last updated: December 3, 2025*  
 *Format: SEO-Optimized Markdown*  
 *Total coverage: Complete project documentation*

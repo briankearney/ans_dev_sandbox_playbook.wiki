@@ -179,6 +179,69 @@ ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
 
 ## Common Issues and Solutions
 
+### Issue: Molecule Verify Fails with argparse.ArgumentError
+
+**Symptoms:** 
+```
+argparse.ArgumentError: argument --inventory/--ansible-inventory: conflicting option string: --ansible-inventory
+ERROR    Verifier tests failed
+```
+
+**Cause:** Plugin conflict between `pytest-ansible` and `pytest-testinfra`. Both plugins register the same command-line argument (`--inventory` / `--ansible-inventory`), causing a conflict during pytest initialization. This issue affects Python 3.12+ due to stricter argparse validation and Python 3.13+ has additional compatibility issues.
+
+**Solution:**
+
+The `ACTIVATE_SANDBOX_ENV.bash` script automatically handles this issue by:
+1. Selecting Python 3.10-3.12 (excludes 3.13+)
+2. Uninstalling `pytest-ansible` after installing requirements
+
+**Manual Fix (if needed):**
+```bash
+# 1. Ensure you're using Python 3.10-3.12
+python --version
+
+# 2. Recreate virtual environment with correct Python version
+deactivate
+rm -rf .venv
+source ACTIVATE_SANDBOX_ENV.bash
+
+# 3. Verify pytest-ansible is not installed
+pip list | grep pytest-ansible  # Should show nothing
+
+# 4. Test molecule verify
+molecule verify -s default
+```
+
+**Alternative Manual Fix:**
+```bash
+# If you already have the environment, just remove the conflicting package
+pip uninstall -y pytest-ansible
+molecule verify -s default
+```
+
+**Why This Works:**
+- `pytest-ansible` is a dependency of `ansible-dev-tools` but is not required for Molecule verify
+- Molecule uses `pytest-testinfra` for verify steps, not `pytest-ansible`
+- Removing `pytest-ansible` eliminates the plugin conflict without affecting Ansible functionality
+
+**Prevention:**
+- Always use `source ACTIVATE_SANDBOX_ENV.bash` to set up your environment
+- The activation script ensures the correct Python version and removes conflicting packages
+- The fix persists across virtual environment recreations
+
+**Related Files:**
+- `ACTIVATE_SANDBOX_ENV.bash` - Auto-removes pytest-ansible
+- `pytest.ini` - Contains explanatory comment about the conflict
+- `docs/TROUBLESHOOTING.md` - Detailed troubleshooting guide
+- `constraints.txt` - Documents excluded packages
+
+**References:**
+- Issue reported: December 3, 2025
+- Python versions affected: 3.12+ (argparse strictness), 3.13+ (additional incompatibilities)
+- Recommended Python versions: 3.10, 3.11, or 3.12
+
+---
+
 ### Issue: Ansible Command Not Found
 
 **Symptoms:** `ansible: command not found`
@@ -199,7 +262,49 @@ brew install ansible             # macOS
 ansible --version
 ```
 
-### Issue: Python Interpreter Not Found
+### Issue: Python Version Incompatibility
+
+**Symptoms:** 
+- `molecule: command not found` after creating virtual environment
+- pytest plugin conflicts
+- Virtual environment created with Python 3.13 or 3.14+
+
+**Cause:** The project requires Python 3.10-3.12 due to pytest plugin compatibility issues. Python 3.13+ has breaking changes in argparse and plugin loading that cause conflicts.
+
+**Solution:**
+```bash
+# 1. Check available Python versions
+ls -1 /usr/bin/python3* | sort -V
+
+# 2. Ensure Python 3.10, 3.11, or 3.12 is installed
+# Ubuntu/Debian:
+sudo apt install python3.12 python3.12-venv
+
+# Fedora/RHEL:
+sudo dnf install python3.12
+
+# macOS:
+brew install python@3.12
+
+# 3. Recreate virtual environment (script auto-selects correct version)
+deactivate
+rm -rf .venv
+source ACTIVATE_SANDBOX_ENV.bash
+
+# 4. Verify correct Python version is being used
+python --version  # Should show 3.10.x, 3.11.x, or 3.12.x
+```
+
+**How the Auto-Selection Works:**
+The `ACTIVATE_SANDBOX_ENV.bash` script automatically:
+1. Scans `/usr/bin/`, `/usr/local/bin/`, `/opt/*/bin/` for Python interpreters
+2. Parses semantic versions and selects the newest version < 3.13.0
+3. Creates virtual environment with the selected interpreter
+4. Falls back to `python3` in PATH if no suitable candidates are found
+
+---
+
+### Issue: Python Interpreter Not Found on Remote Host
 
 **Symptoms:** `ERROR! the remote module interpreter is /usr/bin/python, but this location is not usable`
 
@@ -612,4 +717,4 @@ docker ps  # or: podman ps
 **Previous Page:** [Testing & Validation](./Testing-and-Validation)  
 **Next Page:** [File Reference](./File-Reference)
 
-*Last Updated: November 2024*
+*Last Updated: December 2025*

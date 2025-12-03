@@ -48,7 +48,7 @@ ansible-playbook playbooks/sample_playbook.yml --syntax-check
 ansible-inventory -i inventory/main.yml --list
 
 # Verify in YAML format
-ansible-inventory -i inventory/main.yml --yaml
+ansible-inventory -i inventory/main.yml --list --yaml
 
 # Display graphical structure
 ansible-inventory -i inventory/main.yml --graph
@@ -118,7 +118,7 @@ ansible-lint .ansible/roles/ans_dev_sandbox_role/
 ansible-lint playbooks/sample_playbook.yml
 
 # Generate report
-ansible-lint -f parsable playbooks/sample_playbook.yml > lint_report.txt
+ansible-lint -p playbooks/sample_playbook.yml > lint_report.txt
 
 # List all rules
 ansible-lint --list-rules
@@ -354,6 +354,131 @@ The playbook that Molecule executes:
     - name: Include playbook
       ansible.builtin.import_playbook: ../../playbooks/sample_playbook.yml
 ```
+
+### Pytest-Testinfra Verifier
+
+The project uses **pytest-testinfra** as the Molecule verifier instead of Ansible-based verification. This provides more flexible and powerful testing capabilities with Python.
+
+#### Configuration
+
+**molecule.yml verifier section:**
+```yaml
+verifier:
+  name: testinfra
+  options:
+    v: 1  # Verbose output
+  directory: ../default  # Location of test files
+```
+
+**pytest.ini configuration:**
+```ini
+[pytest]
+testpaths = molecule
+python_files = test_*.py
+python_classes = Test*
+python_functions = test_*
+
+# Note: pytest-ansible is uninstalled to avoid plugin conflicts
+# Both pytest-ansible and pytest-testinfra register --inventory option
+```
+
+#### Test File Structure
+
+Test files follow pytest naming conventions:
+
+```
+molecule/
+├── default/
+│   ├── test_default.py          # Testinfra tests for default scenario
+│   ├── converge.yml
+│   └── molecule.yml
+└── localhost-only/
+    ├── test_localhost.py        # Testinfra tests for localhost scenario
+    ├── converge.yml
+    └── molecule.yml
+```
+
+#### Example Testinfra Test
+
+```python
+"""Testinfra verification tests for default scenario."""
+
+import pytest
+
+
+def test_python_interpreter_available(host):
+    """Verify Python interpreter is available on target."""
+    cmd = host.run("python3 --version")
+    assert cmd.rc == 0
+    assert "Python 3" in cmd.stdout
+
+
+def test_ansible_is_functional(host):
+    """Verify Ansible can execute commands."""
+    cmd = host.run("ansible --version")
+    assert cmd.rc == 0
+    assert "ansible" in cmd.stdout.lower()
+
+
+@pytest.mark.parametrize("path", ["/tmp", "/var/tmp"])
+def test_temporary_directories_writable(host, path):
+    """Verify temporary directories are writable."""
+    test_file = f"{path}/test_write_{host.backend.get_hostname()}"
+    cmd = host.run(f"touch {test_file} && rm {test_file}")
+    assert cmd.rc == 0
+```
+
+#### Running Testinfra Tests
+
+```bash
+# Via Molecule (recommended)
+molecule verify -s default
+
+# Directly with pytest (for development)
+pytest molecule/default/test_default.py -v
+
+# With coverage
+pytest molecule/default/test_default.py --cov
+
+# Specific test
+pytest molecule/default/test_default.py::test_python_interpreter_available -v
+```
+
+#### Plugin Conflict Resolution
+
+**Issue:** The `pytest-ansible` and `pytest-testinfra` plugins conflict because both register the `--inventory` / `--ansible-inventory` argument.
+
+**Solution:** The `ACTIVATE_SANDBOX_ENV.bash` script automatically uninstalls `pytest-ansible` after installing `ansible-dev-tools` since:
+- We only need `pytest-testinfra` for Molecule verification
+- `pytest-ansible` is not used in our test scenarios
+- Removing it has no impact on Ansible functionality
+
+**Manual verification:**
+```bash
+# Verify pytest-ansible is not installed
+pip list | grep pytest-ansible  # Should return nothing
+
+# Verify pytest-testinfra is installed
+pip list | grep pytest-testinfra  # Should show version
+
+# Test pytest works without conflicts
+pytest --version  # Should succeed without errors
+```
+
+**If you encounter the conflict:**
+```bash
+# Error message you might see:
+# argparse.ArgumentError: argument --inventory/--ansible-inventory: 
+# conflicting option string: --ansible-inventory
+
+# Fix it:
+pip uninstall -y pytest-ansible
+molecule verify -s default  # Should now work
+```
+
+See [FAQ and Troubleshooting](./FAQ-and-Troubleshooting#issue-molecule-verify-fails-with-argparseerror) for more details.
+
+---
 
 ### Molecule in CI/CD
 
