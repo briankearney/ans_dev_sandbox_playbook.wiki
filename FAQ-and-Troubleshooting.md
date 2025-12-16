@@ -410,6 +410,149 @@ newgrp docker  # Apply group changes
 ./RUN_PLAYBOOK.bash
 ```
 
+### Issue: Podman Database Configuration Mismatch
+
+**Symptoms:** 
+```
+ERRO[0000] User-selected graph driver "overlay" overwritten by graph driver "vfs" from database - delete libpod local files to resolve
+database configuration mismatch: graphroot "/var/lib/containers/storage" does not match "/home/<user>/.local/share/containers/storage"
+Error: database configuration mismatch
+```
+
+**Cause:** 
+Path inconsistencies in Podman's storage configuration, typically caused by:
+- Using VS Code installed via Snap package on Linux
+- User home directory path changes
+- Switching between rootful and rootless Podman modes
+- Stored storage path (graphroot or static directory) does not match current runtime environment
+
+When VS Code is installed via Snap, it runs in a confined environment with different path mappings. This can cause Podman's database to store paths that don't match the runtime environment, especially affecting `~/.local/share/containers/storage` vs `/var/lib/containers/storage`.
+
+**Solution:**
+
+**Option 1: Reset Podman Storage (Recommended - Destroys All Containers and Images)**
+
+```bash
+# 1. Stop all running containers
+podman stop --all
+
+# 2. Remove all containers, images, volumes, and reset storage
+podman system reset --force
+
+# 3. Verify configuration
+podman info | grep -A 5 graphRoot
+
+# 4. Test Podman
+podman run --rm hello-world
+```
+
+⚠️ **Warning:** `podman system reset` will delete ALL containers, images, volumes, and pods. Back up any important data first.
+
+**Option 2: Reconfigure Storage Paths (Preserves Data)**
+
+```bash
+# 1. Stop all containers
+podman stop --all
+
+# 2. Edit storage configuration
+nano ~/.config/containers/storage.conf
+
+# 3. Set consistent paths (example for rootless)
+[storage]
+driver = "overlay"
+graphroot = "/home/$USER/.local/share/containers/storage"
+runroot = "/run/user/$UID/containers"
+
+# 4. Restart Podman
+podman system migrate
+
+# 5. Verify
+podman info | grep -A 5 graphRoot
+```
+
+**Option 3: Remove and Recreate Storage Database**
+
+```bash
+# 1. Stop all containers
+podman stop --all
+
+# 2. Remove Podman's database files (preserves images/containers)
+rm -f ~/.local/share/containers/storage/libpod/bolt_state.db
+rm -f ~/.local/share/containers/storage/libpod/bolt_state.db-lock
+
+# 3. Recreate database
+podman system migrate
+
+# 4. Verify containers are still present
+podman ps -a
+```
+
+**Prevention:**
+
+1. **Use consistent Podman installation method:**
+   ```bash
+   # Avoid Snap for VS Code if using Podman
+   # Install VS Code via deb package instead:
+   wget -O code.deb 'https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64'
+   sudo dpkg -i code.deb
+   sudo apt-get install -f  # Fix dependencies
+   ```
+
+2. **Configure storage.conf explicitly:**
+   ```bash
+   # Create/edit ~/.config/containers/storage.conf
+   mkdir -p ~/.config/containers
+   
+   cat > ~/.config/containers/storage.conf << 'EOF'
+   [storage]
+   driver = "overlay"
+   graphroot = "$HOME/.local/share/containers/storage"
+   
+   [storage.options]
+   mount_program = "/usr/bin/fuse-overlayfs"
+   EOF
+   ```
+
+3. **Set environment variables in your shell profile:**
+   ```bash
+   # Add to ~/.bashrc or ~/.zshrc
+   export CONTAINERS_STORAGE_CONF="$HOME/.config/containers/storage.conf"
+   ```
+
+**Verification:**
+
+After applying a fix, verify Podman is working correctly:
+
+```bash
+# Check storage configuration
+podman info | grep -A 10 store
+
+# Expected output should show consistent paths:
+# store:
+#   configFile: /home/user/.config/containers/storage.conf
+#   graphRoot: /home/user/.local/share/containers/storage
+#   graphDriverName: overlay
+
+# Test container creation
+podman run --rm alpine echo "Podman is working"
+
+# Verify from within VS Code terminal
+# (Open VS Code terminal and run the same test)
+```
+
+**Related Issues:**
+- Container operations fail with path errors
+- Podman commands work in regular terminal but fail in VS Code
+- "overlay" vs "vfs" driver conflicts
+- Rootful/rootless mode inconsistencies
+
+**References:**
+- Podman Storage Configuration: https://github.com/containers/storage/blob/main/docs/containers-storage.conf.5.md
+- VS Code Snap confinement issues: https://github.com/microsoft/vscode/issues?q=snap
+- Reported: December 2025
+
+---
+
 ### Issue: Vault Password Wrong
 
 **Symptoms:** `ERROR! Decryption failed (no vault secrets) for 'defaults/main.yml'`
