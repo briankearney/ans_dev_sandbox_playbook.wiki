@@ -80,14 +80,14 @@ You should see directories like `playbooks/`, `inventory/`, `roles/`, `molecule/
 Creating a Python virtual environment isolates dependencies and prevents conflicts with system packages.
 
 ```bash
-# Activate the included sandbox environment setup
-source ACTIVATE_SANDBOX_ENV.bash
+# Prepare the sandbox environment
+python sandbox.py activate
+source .venv/bin/activate
 ```
 
-This script will:
-- Deactivate any existing virtual environment
+The CLI will:
 - Locate or create a Python virtual environment in `.venv/`
-- Configure Ansible environment variables
+- Configure Ansible environment variables and write them to `.env`
 - Set up logging paths
 - Install Python dependencies from `requirements.txt`
 
@@ -162,7 +162,8 @@ This runs the sample playbook directly against your local machine.
 
 ```bash
 # Activate environment
-source ACTIVATE_SANDBOX_ENV.bash
+python sandbox.py activate
+source .venv/bin/activate
 
 # Run the playbook
 ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -v
@@ -189,14 +190,12 @@ ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml --check --d
 If you have Docker or Podman, use the provided automation:
 
 ```bash
-# Make the wrapper script executable
-chmod +x RUN_PLAYBOOK.bash
-
-# Run the automated setup and execution
-./RUN_PLAYBOOK.bash
+python sandbox.py activate
+source .venv/bin/activate
+python sandbox.py run
 ```
 
-This script will:
+This CLI will:
 - Generate SSH keys for the container
 - Build a Docker/Podman image from the Containerfile
 - Start an SSH-enabled container
@@ -306,8 +305,8 @@ ansible_python_interpreter: auto_silent
 docker ps  # or podman ps
 
 # Rebuild the container
-chmod +x RUN_PLAYBOOK.bash
-./RUN_PLAYBOOK.bash
+python sandbox.py activate
+python sandbox.py run
 ```
 
 ### Issue: Module Not Found
@@ -324,20 +323,18 @@ ansible-galaxy collection install ansible.posix community.general
 - `ansible.posix` — Version 2.1.0 or compatible
 - `community.general` — Version 12.0.1 or compatible
 
-These are installed automatically by `RUN_PLAYBOOK.bash` if not present.
+These are installed automatically by `python sandbox.py run` if not present.
 
 ---
 
 ## Understanding Key Files
 
-### `ACTIVATE_SANDBOX_ENV.bash`
-Environment setup script that:
-- Creates and activates Python virtual environment
-- Sets Ansible configuration via environment variables
+### `sandbox.py`
+CLI entrypoint with `activate` and `run` subcommands that:
+- Creates the Python virtual environment (and writes `.env`)
+- Sets Ansible configuration via environment variables (no `ansible.cfg`)
 - Installs Python dependencies from requirements.txt
-- Provides isolated, session-scoped configuration
-
-**Note:** This project does not use `ansible.cfg`. All configuration is done via environment variables.
+- Runs the container + playbook workflow
 
 ### `inventory/main.yml`
 Defines hosts and groups:

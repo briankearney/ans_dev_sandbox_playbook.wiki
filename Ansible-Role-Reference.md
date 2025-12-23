@@ -83,7 +83,7 @@ ans_dev_sandbox_role/
 │   └── .copilot-instructions.md  # Development guidelines
 │
 ├──  Helper Scripts
-│   ├── ACTIVATE_SANDBOX_ENV.bash # Environment setup
+│   ├── sandbox.py activate # Environment setup
 │   ├── DECRYPT_VAULTED_ITEMS.py  # Vault decryption helper
 │   └── (Role-level scripts)
 │

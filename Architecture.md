@@ -86,7 +86,7 @@ graph TB
 ### 1. Ansible Engine
 **Role:** Core orchestration and automation execution  
 **Entry Point:** `ansible-playbook` command  
-**Configuration:** Controlled by environment variables set in `ACTIVATE_SANDBOX_ENV.bash`
+**Configuration:** Controlled by environment variables set in `sandbox.py activate`
 
 ### 2. Playbooks
 **Purpose:** Define plays (tasks executed on hosts)  
@@ -121,8 +121,8 @@ graph TB
 
 ### 7. Helper Scripts
 **Purpose:** Automate setup and execution  
-- `ACTIVATE_SANDBOX_ENV.bash` — Environment setup
-- `RUN_PLAYBOOK.bash` — Automated runner
+- `sandbox.py activate` — Environment setup
+- `sandbox.py run` — Automated runner
 - `DECRYPT_VAULTED_ITEMS.py` — Vault helper
 
 ### 8. Container Infrastructure
@@ -226,12 +226,12 @@ ans_dev_sandbox_playbook/
 │   └── with-linting/                  # Linting scenario
 │
 ├──  tests/                        # Unit tests
-│   ├── test_activate_sandbox_env.bash
-│   └── test_run_playbook.bash
+│   ├── tests/test_sandbox.py
+│   └── tests/test_sandbox.py
 │
 ├──  Helper Scripts
-│   ├── ACTIVATE_SANDBOX_ENV.bash      # Environment activator
-│   ├── RUN_PLAYBOOK.bash              # Playbook runner
+│   ├── sandbox.py activate      # Environment activator
+│   ├── sandbox.py run              # Playbook runner
 │   └── DECRYPT_VAULTED_ITEMS.py       # Vault decryption tool
 │
 ├──  .ansible/
@@ -361,7 +361,7 @@ all:
 ### Configuration Directory (`/`)
 - **Purpose:** Project root and configuration
 - **Key Files:**
-  - `ACTIVATE_SANDBOX_ENV.bash` — Environment configuration
+  - `sandbox.py activate` — Environment configuration
   - `containerfile` — Container build recipe
   - `requirements.txt` — Python dependencies
   - `.gitignore` — Git exclusions
@@ -403,8 +403,8 @@ all:
 ### Helper Scripts Directory (`/`)
 - **Purpose:** Automation and utilities
 - **Files:**
-  - `ACTIVATE_SANDBOX_ENV.bash` — Environment setup
-  - `RUN_PLAYBOOK.bash` — Execution automation
+  - `sandbox.py activate` — Environment setup
+  - `sandbox.py run` — Execution automation
   - `DECRYPT_VAULTED_ITEMS.py` — Vault helper
 
 ---
@@ -416,7 +416,7 @@ all:
 ```mermaid
 graph TD
     A["Developer:<br/>Clone Repository"]
-    B["Run:<br/>ACTIVATE_SANDBOX_ENV.bash"]
+    B["Run:<br/>sandbox.py activate"]
     C["Install:<br/>ansible-galaxy install"]
     D["Prepare:<br/>SSH keys & containers"]
     E["Configure:<br/>Set variables"]

@@ -314,7 +314,7 @@ CMD ["/usr/sbin/sshd", "-dD"]
 
 ```mermaid
 graph TD
-    A["RUN_PLAYBOOK.bash<br/>starts"]
+    A["sandbox.py run<br/>starts"]
     B["Build container<br/>from containerfile"]
     C["Tag image:<br/>ansible_target"]
     D["Generate SSH<br/>keys"]
@@ -361,7 +361,7 @@ sudo systemctl start docker
 sudo systemctl enable docker
 
 # Run playbook (uses Docker automatically)
-./RUN_PLAYBOOK.bash
+./sandbox.py run
 
 # View containers
 docker ps -a
@@ -382,7 +382,7 @@ dnf install podman      # Fedora
 brew install podman     # macOS
 
 # Run playbook (uses Podman automatically)
-./RUN_PLAYBOOK.bash
+./sandbox.py run
 
 # View containers
 podman ps -a

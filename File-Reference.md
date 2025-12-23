@@ -25,7 +25,7 @@ This guide provides a detailed reference for every file in the **ans_dev_sandbox
 
 ### Configuration Philosophy
 
-**Important:** This project does **not** include an `ansible.cfg` file by design. All Ansible configuration is managed through environment variables set by `ACTIVATE_SANDBOX_ENV.bash`. See [Configuration Guide](./Configuration) for details.
+**Important:** This project does **not** include an `ansible.cfg` file by design. All Ansible configuration is managed through environment variables set by `sandbox.py activate`. See [Configuration Guide](./Configuration) for details.
 
 ---
 
@@ -55,7 +55,7 @@ CMD ["/usr/sbin/sshd", "-dD"]      # Container entry point
 
 **Usage:**
 - Provides containerized SSH target for testing
-- Used by `RUN_PLAYBOOK.bash`
+- Used by `sandbox.py run`
 - Automatically built by Docker/Podman
 
 **When to modify:**
@@ -456,9 +456,9 @@ ansible-lint playbooks/ molecule/
 
 **Type:** Bash unit test scripts
 
-### tests/test_activate_sandbox_env.bash
+### tests/tests/test_sandbox.py
 
-**Purpose:** Unit tests for `ACTIVATE_SANDBOX_ENV.bash`
+**Purpose:** Unit tests for `sandbox.py activate`
 
 **Tests:**
 - Python version selection (newest < 3.14)
@@ -468,12 +468,12 @@ ansible-lint playbooks/ molecule/
 
 **Usage:**
 ```bash
-bash tests/test_activate_sandbox_env.bash
+bash tests/tests/test_sandbox.py
 ```
 
-### tests/test_run_playbook.bash
+### tests/tests/test_sandbox.py
 
-**Purpose:** Unit tests for `RUN_PLAYBOOK.bash`
+**Purpose:** Unit tests for `sandbox.py run`
 
 **Tests:**
 - Playbook execution workflow
@@ -483,7 +483,7 @@ bash tests/test_activate_sandbox_env.bash
 
 **Usage:**
 ```bash
-bash tests/test_run_playbook.bash
+bash tests/tests/test_sandbox.py
 ```
 
 ### tests/README.md
@@ -536,8 +536,8 @@ bash tests/test_run_playbook.bash
 - Python versions: 3.10, 3.11, 3.12, 3.13, 3.14
 
 **Steps:**
-- Run `test_activate_sandbox_env.bash`
-- Run `test_run_playbook.bash`
+- Run `tests/test_sandbox.py`
+- Run `tests/test_sandbox.py`
 - Run Python unit tests with unittest
 
 **Usage:** Runs automatically on push/PR
@@ -554,11 +554,11 @@ bash tests/test_run_playbook.bash
 
 ## Helper Scripts
 
-### ACTIVATE_SANDBOX_ENV.bash
+### sandbox.py activate
 
 **Purpose:** Set up development environment for running Ansible
 
-**Location:** `ans_dev_sandbox_playbook/ACTIVATE_SANDBOX_ENV.bash`
+**Location:** `ans_dev_sandbox_playbook/sandbox.py activate`
 
 **Type:** Bash shell script
 
@@ -579,7 +579,7 @@ ANSIBLE_VAULT_PASSWORD_FILE=./vault-pw.txt
 
 **Usage:**
 ```bash
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 ```
 
 **Must use `source`**, not `./`, to apply changes to current shell
@@ -589,15 +589,15 @@ source ACTIVATE_SANDBOX_ENV.bash
 - Before running playbooks
 - To activate virtual environment
 
-**Related:** [Helper Scripts - ACTIVATE_SANDBOX_ENV.bash](./Helper-Scripts#activate_sandbox_envbash)
+**Related:** [Helper Scripts - sandbox.py activate](./Helper-Scripts#activate_sandbox_envbash)
 
 ---
 
-### RUN_PLAYBOOK.bash
+### sandbox.py run
 
 **Purpose:** Automate complete setup and playbook execution
 
-**Location:** `ans_dev_sandbox_playbook/RUN_PLAYBOOK.bash`
+**Location:** `ans_dev_sandbox_playbook/sandbox.py run`
 
 **Type:** Bash shell script
 
@@ -619,8 +619,8 @@ Playbook execution → Cleanup
 
 **Usage:**
 ```bash
-chmod +x RUN_PLAYBOOK.bash
-./RUN_PLAYBOOK.bash
+python sandbox.py activate
+python sandbox.py run
 ```
 
 **When to use:**
@@ -630,7 +630,7 @@ chmod +x RUN_PLAYBOOK.bash
 
 **Output:** Playbook execution results
 
-**Related:** [Helper Scripts - RUN_PLAYBOOK.bash](./Helper-Scripts#run_playbookbash)
+**Related:** [Helper Scripts - sandbox.py run](./Helper-Scripts#run_playbookbash)
 
 ---
 
@@ -742,7 +742,7 @@ python3 -m venv .venv
 ```
 
 **Usage:**
-- Activated by `ACTIVATE_SANDBOX_ENV.bash`
+- Activated by `sandbox.py activate`
 - Isolates Python environment
 - Prevents package conflicts
 
@@ -791,12 +791,12 @@ ans_dev_sandbox_playbook/
 │   └── with-linting/                  # Linting scenario
 │
 ├──  tests/                         # Unit tests
-│   ├── test_activate_sandbox_env.bash
-│   └── test_run_playbook.bash
+│   ├── tests/test_sandbox.py
+│   └── tests/test_sandbox.py
 │
 ├──  Helper Scripts
-│   ├── ACTIVATE_SANDBOX_ENV.bash      # Environment setup
-│   ├── RUN_PLAYBOOK.bash              # Automated runner
+│   ├── sandbox.py activate      # Environment setup
+│   ├── sandbox.py run              # Automated runner
 │   ├── DECRYPT_VAULTED_ITEMS.py       # Vault helper
 │   └── test_DECRYPT_VAULTED_ITEMS.py  # Python unit tests
 │
@@ -862,7 +862,7 @@ tar czf backup_$(date +%Y%m%d).tar.gz \
 
 ### Do Not Backup
 
-- `.venv/` — Recreate with `ACTIVATE_SANDBOX_ENV.bash`
+- `.venv/` — Recreate with `sandbox.py activate`
 - `.git/` — Already version controlled
 - `ansible.log` — Temporary log file
 - SSH keys — Store separately in vault

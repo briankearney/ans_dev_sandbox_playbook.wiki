@@ -189,7 +189,7 @@ echo "All validation passed!"
 
 ```bash
 # Activate sandbox environment (installs Molecule automatically)
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 
 # Verify Molecule installation
 molecule --version
@@ -448,7 +448,7 @@ pytest molecule/default/test_default.py::test_python_interpreter_available -v
 
 **Issue:** The `pytest-ansible` and `pytest-testinfra` plugins conflict because both register the `--inventory` / `--ansible-inventory` argument.
 
-**Solution:** The `ACTIVATE_SANDBOX_ENV.bash` script automatically uninstalls `pytest-ansible` after installing `ansible-dev-tools` since:
+**Solution:** The `sandbox.py activate` script automatically uninstalls `pytest-ansible` after installing `ansible-dev-tools` since:
 - We only need `pytest-testinfra` for Molecule verification
 - `pytest-ansible` is not used in our test scenarios
 - Removing it has no impact on Ansible functionality
@@ -498,7 +498,7 @@ cat .github/workflows/molecule.yml
 **Issue:** `molecule: command not found`
 ```bash
 # Solution: Activate environment
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 molecule --version
 ```
 
@@ -537,7 +537,7 @@ ansible-galaxy install -r roles/requirements.yml --roles-path roles --force
 
 The project includes comprehensive unit tests for helper scripts.
 
-#### test_activate_sandbox_env.bash
+#### tests/test_sandbox.py
 
 **Tests:**
 - Python version selection (newest < 3.14)
@@ -547,7 +547,7 @@ The project includes comprehensive unit tests for helper scripts.
 
 **Usage:**
 ```bash
-bash tests/test_activate_sandbox_env.bash
+bash tests/tests/test_sandbox.py
 
 # Expected output:
 # ✓ Test 1: Python version selection
@@ -556,7 +556,7 @@ bash tests/test_activate_sandbox_env.bash
 # All tests passed!
 ```
 
-#### test_run_playbook.bash
+#### tests/test_sandbox.py
 
 **Tests:**
 - Playbook execution workflow
@@ -566,7 +566,7 @@ bash tests/test_activate_sandbox_env.bash
 
 **Usage:**
 ```bash
-bash tests/test_run_playbook.bash
+bash tests/tests/test_sandbox.py
 ```
 
 ### Python Unit Tests
@@ -752,8 +752,8 @@ jobs:
 **Jobs:**
 
 #### Job 1: Bash Script Tests
-- Tests `ACTIVATE_SANDBOX_ENV.bash`
-- Tests `RUN_PLAYBOOK.bash`
+- Tests `sandbox.py activate`
+- Tests `sandbox.py run`
 - Runs across Python 3.10–3.14
 
 #### Job 2: Python Script Tests
@@ -792,8 +792,8 @@ jobs:
       
       - name: Run Bash tests
         run: |
-          bash tests/test_activate_sandbox_env.bash
-          bash tests/test_run_playbook.bash
+          bash tests/tests/test_sandbox.py
+          bash tests/tests/test_sandbox.py
   
   python-tests:
     name: Python Unit Tests (Python ${{ matrix.python-version }})
@@ -860,7 +860,7 @@ https://github.com/briankearney/ans_dev_sandbox_playbook/actions
 # Run the same tests locally before pushing
 
 # 1. Activate environment
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 
 # 2. Run Molecule tests
 molecule test -s default
@@ -868,8 +868,8 @@ molecule test -s localhost-only
 molecule test -s with-linting
 
 # 3. Run unit tests
-bash tests/test_activate_sandbox_env.bash
-bash tests/test_run_playbook.bash
+bash tests/tests/test_sandbox.py
+bash tests/tests/test_sandbox.py
 python3 -m unittest -v test_DECRYPT_VAULTED_ITEMS.py
 
 # 4. Run linting
@@ -885,10 +885,10 @@ ansible-lint playbooks/ molecule/
 
 ```bash
 # 1. Build everything from scratch (most thorough test)
-./RUN_PLAYBOOK.bash
+./sandbox.py run
 
 # 2. Or manual steps
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 ansible-galaxy install -r roles/requirements.yml --roles-path ./roles
 ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -v
 
@@ -921,7 +921,7 @@ ansible-playbook -i inventory/production/ playbooks/sample_playbook.yml
 
 ```bash
 # Test 1: Build and run container
-./RUN_PLAYBOOK.bash
+./sandbox.py run
 
 # Test 2: SSH to container to verify
 ssh -i ssh_keys/ansible_target -p 2222 root@localhost
@@ -946,7 +946,7 @@ docker stop ansible_target  # or: podman stop
 | Dry-Run | Changes preview | `--check --diff` | No errors, preview changes |
 | Full Run | Full execution | No flags | Success, proper output |
 | Role Test | Role in isolation | Include role in playbook | Role executes correctly |
-| Container | Isolated target | `./RUN_PLAYBOOK.bash` | Container setup and playbook runs |
+| Container | Isolated target | `./sandbox.py run` | Container setup and playbook runs |
 | Variables | Variable resolution | Different `-e` values | Correct values used |
 | Vault | Secret handling | `--ask-vault-pass` | Secrets decrypted correctly |
 
@@ -1045,7 +1045,7 @@ ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml \
 # Enable detailed logging
 export ANSIBLE_DEBUG=True
 
-# Set log file (already set by ACTIVATE_SANDBOX_ENV.bash)
+# Set log file (already set by sandbox.py activate)
 export ANSIBLE_LOG_PATH=./ansible.log
 
 # View logs

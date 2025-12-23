@@ -112,8 +112,8 @@ A comprehensive, SEO-optimized GitHub wiki for the **ans_dev_sandbox_playbook** 
 -  Purpose: Automation and helper tool documentation
 -  Features:
   - 3 main scripts documented
-  - ACTIVATE_SANDBOX_ENV.bash (detailed walkthrough)
-  - RUN_PLAYBOOK.bash (9-step breakdown)
+  - sandbox.py activate (detailed walkthrough)
+  - sandbox.py run (9-step breakdown)
   - DECRYPT_VAULTED_ITEMS.py (vault helper)
   - **Script comparison table**
   - **Decision tree** diagram (mermaid)
@@ -331,7 +331,7 @@ Practical examples covering:
 
 ### 30-Second Start
 ```bash
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 ansible-galaxy install -r roles/requirements.yml --roles-path ./roles
 ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml
 ```
@@ -548,7 +548,7 @@ All files are in: `/home/administrator/Documents/GitHub/ans_dev_sandbox_playbook
 1. **Python Version Requirement Updated**
    - Changed from Python 3.10-3.13 to **Python 3.10-3.12**
    - Excludes Python 3.13+ due to pytest plugin incompatibilities
-   - Updated `ACTIVATE_SANDBOX_ENV.bash` to auto-select compatible version
+   - Updated `sandbox.py activate` to auto-select compatible version
 
 2. **pytest-ansible Plugin Removed**
    - Automatically uninstalled during environment setup
@@ -564,7 +564,7 @@ All files are in: `/home/administrator/Documents/GitHub/ans_dev_sandbox_playbook
    - Created `constraints.txt` to document excluded packages
 
 4. **Files Modified**
-   - `ACTIVATE_SANDBOX_ENV.bash` - Auto-removes pytest-ansible
+   - `sandbox.py activate` - Auto-removes pytest-ansible
    - `requirements.txt` - Added documentation about the conflict
    - `pytest.ini` - Updated with explanatory comment
    - `wiki/FAQ-and-Troubleshooting.md` - Added new issue section
@@ -581,8 +581,8 @@ pytest --version                  # ✅ Works without conflicts
 
 **User Impact:**
 - New virtual environments automatically get the fix
-- Existing environments: run `source ACTIVATE_SANDBOX_ENV.bash` after pulling updates
-- If issues persist: `deactivate && rm -rf .venv && source ACTIVATE_SANDBOX_ENV.bash`
+- Existing environments: run `source sandbox.py activate` after pulling updates
+- If issues persist: `deactivate && rm -rf .venv && source sandbox.py activate`
 
 ---
 

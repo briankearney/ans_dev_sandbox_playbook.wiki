@@ -39,7 +39,7 @@ This guide addresses common questions and issues encountered when working with t
 #### Q: Do I need Docker/Podman?
 
 **A:** 
-No. They're optional and used by `RUN_PLAYBOOK.bash` for containerized testing. You can:
+No. They're optional and used by `sandbox.py run` for containerized testing. You can:
 - Run playbooks against `localhost` directly
 - Configure SSH access to real remote hosts in inventory
 - Use the playbook with or without containers
@@ -191,7 +191,7 @@ ERROR    Verifier tests failed
 
 **Solution:**
 
-The `ACTIVATE_SANDBOX_ENV.bash` script automatically handles this issue by:
+The `sandbox.py activate` script automatically handles this issue by:
 1. Selecting Python >3.9 and <3.15 (typically 3.10–3.14)
 2. Uninstalling `pytest-ansible` after installing requirements
 
@@ -203,7 +203,7 @@ python --version
 # 2. Recreate virtual environment with correct Python version
 deactivate
 rm -rf .venv
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 
 # 3. Verify pytest-ansible is not installed
 pip list | grep pytest-ansible  # Should show nothing
@@ -225,12 +225,12 @@ molecule verify -s default
 - Removing `pytest-ansible` eliminates the plugin conflict without affecting Ansible functionality
 
 **Prevention:**
-- Always use `source ACTIVATE_SANDBOX_ENV.bash` to set up your environment
+- Always use `source sandbox.py activate` to set up your environment
 - The activation script ensures the correct Python version and removes conflicting packages
 - The fix persists across virtual environment recreations
 
 **Related Files:**
-- `ACTIVATE_SANDBOX_ENV.bash` - Auto-removes pytest-ansible
+- `sandbox.py activate` - Auto-removes pytest-ansible
 - `pytest.ini` - Contains explanatory comment about the conflict
 - `docs/TROUBLESHOOTING.md` - Detailed troubleshooting guide
 - `constraints.txt` - Documents excluded packages
@@ -289,14 +289,14 @@ brew install python@3.12
 # 3. Recreate virtual environment (script auto-selects correct version)
 deactivate
 rm -rf .venv
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 
 # 4. Verify correct Python version is being used
 python --version  # Should show a version between 3.10.x and 3.14.x
 ```
 
 **How the Auto-Selection Works:**
-The `ACTIVATE_SANDBOX_ENV.bash` script automatically:
+The `sandbox.py activate` script automatically:
 1. Scans `/usr/bin/`, `/usr/local/bin/`, `/opt/*/bin/` for Python interpreters
 2. Parses semantic versions and selects the newest version < 3.15.0
 3. Creates virtual environment with the selected interpreter
@@ -407,7 +407,7 @@ newgrp docker  # Apply group changes
 # Then logout and login again
 
 # 5. Try again
-./RUN_PLAYBOOK.bash
+./sandbox.py run
 ```
 
 ### Issue: Podman Database Configuration Mismatch
@@ -809,7 +809,7 @@ When reporting a problem, include:
 **Steps to reproduce:**
 1. `git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git`
 2. `cd ans_dev_sandbox_playbook`
-3. `source ACTIVATE_SANDBOX_ENV.bash`
+3. `source sandbox.py activate`
 4. `ansible-galaxy install -r roles/requirements.yml --roles-path ./roles`
 5. `ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml`
 
@@ -831,7 +831,7 @@ Playbook fails saying role is not valid
 
 ```bash
 # Setup
-source ACTIVATE_SANDBOX_ENV.bash
+source sandbox.py activate
 ansible-galaxy install -r roles/requirements.yml --roles-path ./roles
 
 # Validate
@@ -851,7 +851,7 @@ ansible all -i inventory/main.yml -m ping
 ansible all -i inventory/main.yml -m setup
 
 # Container
-./RUN_PLAYBOOK.bash
+./sandbox.py run
 docker ps  # or: podman ps
 ```
 

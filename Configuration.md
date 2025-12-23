@@ -30,7 +30,7 @@ Instead, this repository uses **environment variables** exclusively for configur
 
 ### Environment-Based Configuration
 
-All Ansible configuration is managed through environment variables set by `ACTIVATE_SANDBOX_ENV.bash`. This approach provides:
+All Ansible configuration is managed through environment variables written by `python sandbox.py activate` into `.env`. This approach provides:
 -  **Enterprise compatibility** - Works in environments that prohibit `ansible.cfg`
 -  **Explicit configuration** - All settings visible in one script
 -  **Session isolation** - Settings only apply to the current shell session
@@ -39,7 +39,7 @@ All Ansible configuration is managed through environment variables set by `ACTIV
 
 ### Key Environment Variables
 
-The `ACTIVATE_SANDBOX_ENV.bash` script sets these critical environment variables:
+The `python sandbox.py activate` command writes these critical environment variables into `.env`:
 
 ```bash
 # Core Ansible configuration
@@ -77,16 +77,18 @@ echo "Log path: $ANSIBLE_LOG_PATH"
 
 To customize Ansible behavior, either:
 
-**Option 1: Modify ACTIVATE_SANDBOX_ENV.bash** (Recommended)
+**Option 1: Edit `.env` after running `python sandbox.py activate`** (Recommended)
 ```bash
-# Add your custom exports to the script
-export ANSIBLE_FORKS=20
-export ANSIBLE_TIMEOUT=30
+cat >> .env <<'EOF'
+ANSIBLE_FORKS=20
+ANSIBLE_TIMEOUT=30
+EOF
 ```
 
-**Option 2: Set after activation**
+**Option 2: Export after activation**
 ```bash
-source ACTIVATE_SANDBOX_ENV.bash
+python sandbox.py activate
+source .venv/bin/activate
 export ANSIBLE_FORKS=20
 ```
 

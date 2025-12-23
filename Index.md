@@ -212,19 +212,12 @@
 **Best for:** Using automation, debugging scripts, troubleshooting
 
 **Scripts covered:**
-1. **ACTIVATE_SANDBOX_ENV.bash**
-   - Purpose: Environment setup
-   - 6 key functions
-   - Environment variables set
-   - Example workflow
+1. **sandbox.py**
+   - Purpose: CLI with `activate` (env + venv) and `run` (container + playbook)
+   - Environment variables written to `.env`
+   - Example workflows for both subcommands
 
-2. **RUN_PLAYBOOK.bash**
-   - Purpose: Complete automation
-   - 9 setup functions
-   - Complete execution flow
-   - Example run output
-
-3. **DECRYPT_VAULTED_ITEMS.py**
+2. **DECRYPT_VAULTED_ITEMS.py**
    - Purpose: Vault management
    - Typical workflows
    - Usage patterns
@@ -396,27 +389,23 @@
 **Best for:** Understanding each file, making changes
 
 **Files documented:**
-1. ACTIVATE_SANDBOX_ENV.bash
-2. RUN_PLAYBOOK.bash
-3. DECRYPT_VAULTED_ITEMS.py
-4. containerfile
-5. requirements.txt
-6. .gitignore
-7. LICENSE
-8. README.md
-9. inventory/main.yml
-10. playbooks/sample_playbook.yml
-11. roles/requirements.yml
-12. defaults/main.yml
-13. molecule/ scenarios
-14. tests/ unit tests
-15. .github/workflows/
-13. ACTIVATE_SANDBOX_ENV.bash
-14. RUN_PLAYBOOK.bash
-15. DECRYPT_VAULTED_ITEMS.py
-16. .github/.copilot-instructions.md
-17. .git/
-18. .venv/
+1. sandbox.py
+2. DECRYPT_VAULTED_ITEMS.py
+3. containerfile
+4. requirements.txt
+5. .gitignore
+6. LICENSE
+7. README.md
+8. inventory/main.yml
+9. playbooks/sample_playbook.yml
+10. roles/requirements.yml
+11. defaults/main.yml
+12. molecule/ scenarios
+13. tests/ unit tests
+14. .github/workflows/
+15. .github/.copilot-instructions.md
+16. .git/
+17. .venv/
 
 **For each file:**
 - Purpose
@@ -497,7 +486,7 @@
 
 **Containerization:**
 - Advanced Topics → Docker/Podman
-- Helper Scripts → RUN_PLAYBOOK.bash
+- Helper Scripts → sandbox.py run
 - Architecture → Container integration
 
 ---

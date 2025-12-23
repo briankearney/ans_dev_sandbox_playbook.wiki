@@ -48,13 +48,14 @@ git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git
 cd ans_dev_sandbox_playbook
 
 # Activate the sandbox environment
-source ACTIVATE_SANDBOX_ENV.bash
+python sandbox.py activate
+source .venv/bin/activate
 
 # Install roles from requirements
 ansible-galaxy install -r roles/requirements.yml --roles-path ./roles
 
 # Run the sample playbook
-ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml
+python sandbox.py run
 ```
 
 For detailed setup instructions, see the **[Getting Started](./Getting-Started)** guide.
@@ -83,8 +84,7 @@ ans_dev_sandbox_playbook/
 ├── roles/                     # Ansible roles directory
 │   └── requirements.yml       # Role dependencies (ansible-galaxy)
 ├── tests/                     # Unit tests for helper scripts
-├── ACTIVATE_SANDBOX_ENV.bash  # Environment setup script
-├── RUN_PLAYBOOK.bash          # Automated playbook runner
+├── sandbox.py                 # Environment setup and playbook runner CLI
 ├── DECRYPT_VAULTED_ITEMS.py   # Vault decryption helper
 ├── containerfile              # Docker/Podman build definition
 ├── requirements.txt           # Python dependencies
@@ -166,7 +166,7 @@ All documentation in this wiki follows these conventions:
 
 1. **Start with the Getting Started guide** — It covers the essentials
 2. **Read inline comments** — YAML files include helpful context
-3. **Use the helper scripts** — `ACTIVATE_SANDBOX_ENV.bash` and `RUN_PLAYBOOK.bash` streamline setup
+3. **Use the helper CLI** — `python sandbox.py activate|run` streamline setup
 4. **Experiment locally** — Use `--check --diff` flags for dry-runs
 5. **Study the examples** — The sample playbook demonstrates best practices
 6. **Validate your work** — Use `ansible-lint` and `yamllint` tools
