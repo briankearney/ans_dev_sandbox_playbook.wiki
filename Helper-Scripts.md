@@ -10,6 +10,8 @@ This guide documents the Python CLI (`sandbox.py`) and vault utility (`DECRYPT_V
 
 1. [Overview](#overview)
 2. [sandbox.py CLI](#sandboxpy-cli)
+   - [activate Subcommand](#subcommand-activate)
+   - [run Subcommand](#subcommand-run)
 3. [DECRYPT_VAULTED_ITEMS.py](#decrypt_vaulted_itemspy)
 4. [Common Workflows](#common-workflows)
 5. [Advanced Usage](#advanced-usage)
@@ -139,42 +141,6 @@ ANSIBLE_CALLBACK_RESULT_FORMAT=yaml
 PLAYBOOK_PATH=/path/to/playbook
 ```
 
-### Python Selection Algorithm
-
-```mermaid
-flowchart TD
-    Start([ Start Search]) --> Search[ Search Locations]
-    
-    Search --> Loc1[sys.executable*]
-    Search --> Loc2[~/.local/share/uv/python]
-    Search --> Loc3[/usr/bin/python3*]
-    Search --> Loc4[/usr/local/bin/python3*]
-    Search --> Loc5[/opt/*/bin/python3*]
-    Search --> Loc6[which python3]
-    
-    Loc1 & Loc2 & Loc3 & Loc4 & Loc5 & Loc6 --> Filter{ Filter}
-    
-    Filter -->|< 3.10| Reject[]
-    Filter -->|>= 3.15| Reject
-    Filter -->|3.10-3.14| Accept[ Valid]
-    
-    Accept --> Compare{ Best?}
-    Compare -->|Higher| Update[ Update Best]
-    Compare -->|Lower| Skip[]
-    
-    Update --> More{ More?}
-    Skip --> More
-    Reject --> More
-    
-    More -->|Yes| Filter
-    More -->|No| Select([ Selected])
-    
-    style Start fill:#e8f5e9
-    style Accept fill:#c8e6c9
-    style Reject fill:#ffebee
-    style Select fill:#fff3e0
-```
-
 ### Example Usage
 
 ```bash
@@ -271,30 +237,6 @@ sequenceDiagram
     Runtime-->>User: Workflow complete
 ```
 
-### Container Lifecycle Management
-
-```bash
-# Container is started with these properties:
-# - Name: ansible_target (or custom via --container-name)
-# - Port: 2222:22 (or custom via --container-host-port)
-# - Mount: ssh_keys/ as /root/.ssh/ (read-only)
-# - Removal: Automatic on stop (--rm flag)
-
-# On exit (success or failure):
-# - Trap handler calls: podman stop <container_name>
-# - Container auto-removes due to --rm flag
-```
-
-### SELinux Handling
-
-```python
-# Podman on SELinux systems
-if container_runtime == "podman":
-    mount_label = ":ro,Z"  # Z = private unshared label
-else:
-    mount_label = ":ro"    # Docker doesn't need SELinux labels
-```
-
 ### Example Usage
 
 ```bash
@@ -317,15 +259,221 @@ python sandbox.py run -vvv
 python sandbox.py run --container-runtime docker --container-host-port 3000 -vv
 ```
 
-### CLI Override Warnings
+---
 
-When CLI flags override `.env` values, warnings are emitted:
+## DECRYPT_VAULTED_ITEMS.py
 
+### Purpose
+
+Utility for inspecting and decrypting Ansible vault-encrypted YAML variables with optional base64 decoding and syntax highlighting.
+
+### Syntax
+
+```bash
+python3 DECRYPT_VAULTED_ITEMS.py --file FILE --vault-id ID [options]
 ```
-WARNING: CLI override for container_runtime: docker (was: podman from .env)
-WARNING: CLI override for container_host_port: 3000 (was: 2222 from .env)
+
+### Options
+
+| Flag | Short | Description | Required |
+|------|-------|-------------|----------|
+| `--file PATH` | `-f` | YAML file with vault content |  Yes |
+| `--vault-id ID` | `-i` | Vault ID to decrypt |  Yes |
+| `--decode` | `-d` | Base64 decode decrypted content | No |
+| `--color` | `-c` | Syntax highlight output | No |
+
+### Example Usage
+
+#### Basic Decryption
+
+```bash
+python3 DECRYPT_VAULTED_ITEMS.py --file vars/secrets.yml --vault-id dev
 ```
 
-This ensures explicit tracking of configuration changes.
+#### With Base64 Decoding
+
+```bash
+python3 DECRYPT_VAULTED_ITEMS.py --file vars/secrets.yml --vault-id dev --decode
+```
+
+#### With Syntax Highlighting
+
+```bash
+python3 DECRYPT_VAULTED_ITEMS.py --file vars/secrets.yml --vault-id dev --color
+```
+
+#### All Options Combined
+
+```bash
+python3 DECRYPT_VAULTED_ITEMS.py \
+  --file vars/secrets.yml \
+  --vault-id prod \
+  --decode \
+  --color
+```
 
 ---
+
+## Common Workflows
+
+### Workflow 1: Initial Setup
+
+```bash
+# 1. Clone repository
+git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git
+cd ans_dev_sandbox_playbook
+
+# 2. Activate environment
+python sandbox.py activate
+source .venv/bin/activate
+
+# 3. Run full workflow
+python sandbox.py run
+```
+
+### Workflow 2: Localhost-Only Development
+
+```bash
+# 1. Activate (if not already active)
+python sandbox.py activate
+source .venv/bin/activate
+
+# 2. Run against localhost only
+python sandbox.py run --skip-container --limit localhost
+```
+
+### Workflow 3: Container Testing
+
+```bash
+# 1. Activate environment
+python sandbox.py activate
+source .venv/bin/activate
+
+# 2. Run with container on custom port
+python sandbox.py run --container-host-port 3000
+
+# 3. Verify container is running
+podman ps | grep ansible_target
+
+# 4. Connect manually if needed
+ssh -i ssh_keys/ansible_target root@127.0.0.1 -p 3000
+```
+
+---
+
+## Advanced Usage
+
+### Custom Python Interpreter
+
+```bash
+# Force specific Python version
+/usr/bin/python3.12 sandbox.py activate
+```
+
+### Parallel Container Testing
+
+```bash
+# Terminal 1: Container on port 2222
+python sandbox.py run --container-name target1 --container-host-port 2222
+
+# Terminal 2: Container on port 2223
+python sandbox.py run --container-name target2 --container-host-port 2223
+```
+
+### Environment Variable Overrides
+
+```bash
+# Override vault password file
+export ANSIBLE_VAULT_PASSWORD_FILE=/path/to/custom/vault-pw.txt
+python sandbox.py run
+
+# Override roles path
+export ANSIBLE_ROLES_PATH=/custom/roles/path
+ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml
+```
+
+---
+
+## Troubleshooting
+
+### Issue: Python Version Not Found
+
+**Symptom:**
+```
+ERROR: No suitable Python version found (need 3.10-3.14)
+```
+
+**Solution:**
+```bash
+# Install compatible Python version
+# macOS
+brew install python@3.12
+
+# Ubuntu/Debian
+sudo apt install python3.12
+
+# RHEL/Fedora
+sudo dnf install python3.12
+```
+
+### Issue: Container Runtime Not Found
+
+**Symptom:**
+```
+ERROR: Neither podman nor docker found
+```
+
+**Solution:**
+```bash
+# Install Podman (preferred)
+# macOS
+brew install podman
+podman machine init
+podman machine start
+
+# Ubuntu/Debian
+sudo apt install podman
+```
+
+### Issue: SSH Connection Refused
+
+**Symptom:**
+```
+FAILED! => {"changed": false, "msg": "Failed to connect to the host via ssh: Connection refused"}
+```
+
+**Solutions:**
+```bash
+# 1. Verify container is running
+podman ps | grep ansible_target
+
+# 2. Check SSH port mapping
+podman port ansible_target
+
+# 3. Test SSH manually
+ssh -i ssh_keys/ansible_target root@127.0.0.1 -p 2222 -v
+
+# 4. Rebuild container
+python sandbox.py run --container-runtime podman
+```
+
+---
+
+## Related Documentation
+
+- [Getting Started](./Getting-Started) — Initial setup guide
+- [Architecture](./Architecture) — System design and workflows
+- [Configuration](./Configuration) — Environment variables and settings
+- [Testing & Validation](./Testing-and-Validation) — Testing strategies
+- [FAQ & Troubleshooting](./FAQ-and-Troubleshooting) — Common issues
+
+---
+
+**Navigation:**
+- **Previous:** [Configuration Guide](./Configuration)
+- **Next:** [Testing & Validation](./Testing-and-Validation)
+- **Home:** [Wiki Home](./Home)
+
+**Last Updated:** December 23, 2025  
+**Version:** 2.0  
+**Maintainer:** Brian Kearney ([@briankearney](https://github.com/briankearney))
