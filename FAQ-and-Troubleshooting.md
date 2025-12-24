@@ -446,7 +446,7 @@ podman info | grep -A 5 graphRoot
 podman run --rm hello-world
 ```
 
-⚠️ **Warning:** `podman system reset` will delete ALL containers, images, volumes, and pods. Back up any important data first.
+ **Warning:** `podman system reset` will delete ALL containers, images, volumes, and pods. Back up any important data first.
 
 **Option 2: Reconfigure Storage Paths (Preserves Data)**
 

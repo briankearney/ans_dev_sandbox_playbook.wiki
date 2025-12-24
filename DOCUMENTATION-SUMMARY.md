@@ -574,9 +574,9 @@ All files are in: `/home/administrator/Documents/GitHub/ans_dev_sandbox_playbook
 **Verification:**
 ```bash
 # All tests passing with Python 3.12
-molecule verify -s default        # ✅ 8 tests passed
-molecule verify -s localhost-only # ✅ 8 tests passed
-pytest --version                  # ✅ Works without conflicts
+molecule verify -s default        #  8 tests passed
+molecule verify -s localhost-only #  8 tests passed
+pytest --version                  #  Works without conflicts
 ```
 
 **User Impact:**
