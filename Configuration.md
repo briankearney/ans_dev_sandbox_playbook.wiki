@@ -461,7 +461,7 @@ git_repo_dest: "/tmp/repo"
 sample_message: "Hello from sample playbook"
 
 # Git repository settings
-git_repo_url: "https://github.com/briankearney/ans_dev_sandbox_role.git"
+git_repo_url: "https://github.com/McIndi/ans_dev_sandbox_role.git"
 git_repo_dest: "/tmp/sandbox_repo"
 git_repo_version: "main"
 

@@ -64,7 +64,7 @@ Expected output should show version numbers:
 
 ```bash
 # Clone the repository
-git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git
+git clone https://github.com/McIndi/ans_dev_sandbox_playbook.git
 
 # Navigate to the project directory
 cd ans_dev_sandbox_playbook
@@ -361,7 +361,7 @@ The main playbook that applies the role:
 ### `roles/requirements.yml`
 Specifies roles to download from Galaxy:
 ```yaml
-- src: https://github.com/briankearney/ans_dev_sandbox_role
+- src: https://github.com/McIndi/ans_dev_sandbox_role
   scm: git
   name: ans_dev_sandbox_role
   version: main

@@ -303,7 +303,7 @@ all:                                    # Root group
 **Structure:**
 ```yaml
 ---
-- src: https://github.com/briankearney/ans_dev_sandbox_role
+- src: https://github.com/McIndi/ans_dev_sandbox_role
   scm: git                             # Source control: git
   name: ans_dev_sandbox_role           # Local name
   version: main                        # Branch/tag to use

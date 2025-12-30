@@ -320,7 +320,7 @@ python3 DECRYPT_VAULTED_ITEMS.py \
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git
+git clone https://github.com/McIndi/ans_dev_sandbox_playbook.git
 cd ans_dev_sandbox_playbook
 
 # 2. Activate environment
@@ -476,4 +476,4 @@ python sandbox.py run --container-runtime podman
 
 **Last Updated:** December 23, 2025  
 **Version:** 2.0  
-**Maintainer:** Brian Kearney ([@briankearney](https://github.com/briankearney))
+**Maintainer:** Brian Kearney ([@McIndi](https://github.com/McIndi))

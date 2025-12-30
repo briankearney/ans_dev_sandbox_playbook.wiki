@@ -702,7 +702,7 @@ scenario: [default, localhost-only, with-linting]
 **View Results:**
 ```bash
 # Check status badges in README.md
-# Visit: https://github.com/briankearney/ans_dev_sandbox_playbook/actions
+# Visit: https://github.com/McIndi/ans_dev_sandbox_playbook/actions
 ```
 
 **Sample Configuration:**
@@ -844,7 +844,7 @@ jobs:
 
 ```bash
 # 1. Visit GitHub Actions tab
-https://github.com/briankearney/ans_dev_sandbox_playbook/actions
+https://github.com/McIndi/ans_dev_sandbox_playbook/actions
 
 # 2. Check README badges for quick status
 # Badges show: passing, failing, or unknown

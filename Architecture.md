@@ -166,7 +166,7 @@ all:                    # Root group
 
 ### 4.  Role System
 
-**Primary Role:** `briankearney/ans_dev_sandbox_role` (GitHub-hosted)  
+**Primary Role:** `McIndi/ans_dev_sandbox_role` (GitHub-hosted)  
 **Installation:** Via `roles/requirements.yml`  
 **Development Pattern:** Symlink to sibling directory during development
 
@@ -1222,4 +1222,4 @@ This document includes:
 
 **Last Updated:** December 23, 2025  
 **Version:** 2.0  
-**Maintainer:** Brian Kearney ([@briankearney](https://github.com/briankearney))
+**Maintainer:** Brian Kearney ([@McIndi](https://github.com/McIndi))

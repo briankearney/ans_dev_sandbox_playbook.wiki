@@ -43,7 +43,7 @@ This role serves as an **educational example** showing:
 ### GitHub Source
 
 ```
-Repository: https://github.com/briankearney/ans_dev_sandbox_role
+Repository: https://github.com/McIndi/ans_dev_sandbox_role
 Branch: main
 Maintained by: Brian Kearney
 License: MIT
@@ -195,7 +195,7 @@ ans_dev_sandbox_role_some_password: !vault |
   [encrypted content...]
 
 # Git repository configuration
-git_repo_url: "https://github.com/briankearney/ans_dev_sandbox_role"
+git_repo_url: "https://github.com/McIndi/ans_dev_sandbox_role"
 git_repo_version: "main"
 ```
 
@@ -217,7 +217,7 @@ git_repo_version: "main"
 |----------|---------|---------|
 | `ans_dev_sandbox_role_some_username` | `UserName` | Example username variable |
 | `ans_dev_sandbox_role_some_password` | (encrypted) | Example secret/vault variable |
-| `git_repo_url` | `https://github.com/briankearney/ans_dev_sandbox_role` | Repository to clone |
+| `git_repo_url` | `https://github.com/McIndi/ans_dev_sandbox_role` | Repository to clone |
 | `git_repo_version` | `main` | Git branch/tag to checkout |
 
 ---
@@ -401,7 +401,7 @@ git_clone_results: {
     "changed": true,
     "cloned": true,
     "head_branch": "main",
-    "remote_url": "https://github.com/briankearney/ans_dev_sandbox_role"
+    "remote_url": "https://github.com/McIndi/ans_dev_sandbox_role"
 }
 ```
 

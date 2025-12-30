@@ -93,7 +93,7 @@ ansible all -i inventory/main.yml --list-hosts
 Edit `roles/requirements.yml`:
 
 ```yaml
-- src: https://github.com/briankearney/ans_dev_sandbox_role
+- src: https://github.com/McIndi/ans_dev_sandbox_role
   scm: git
   name: ans_dev_sandbox_role
   version: develop  # Change from 'main' to 'develop'
@@ -619,7 +619,7 @@ ansible-playbook -i inventory/main.yml playbooks/sample_playbook.yml -vvvv
 **Solution:**
 ```bash
 # 1. Test Git connectivity
-git ls-remote https://github.com/briankearney/ans_dev_sandbox_role HEAD
+git ls-remote https://github.com/McIndi/ans_dev_sandbox_role HEAD
 
 # 2. Verify repository URL in defaults
 cat defaults/main.yml | grep git_repo_url
@@ -807,7 +807,7 @@ When reporting a problem, include:
 - Container runtime: Docker
 
 **Steps to reproduce:**
-1. `git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git`
+1. `git clone https://github.com/McIndi/ans_dev_sandbox_playbook.git`
 2. `cd ans_dev_sandbox_playbook`
 3. `source sandbox.py activate`
 4. `ansible-galaxy install -r roles/requirements.yml --roles-path ./roles`

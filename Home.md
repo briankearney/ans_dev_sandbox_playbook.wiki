@@ -2,7 +2,7 @@
 
 > **Enterprise-Grade Ansible Playbook Development & Testing Framework**
 
-Welcome to the comprehensive documentation for **ans_dev_sandbox_playbook** — a production-ready Ansible development sandbox designed for testing the GitHub-hosted `briankearney/ans_dev_sandbox_role`. This wiki provides complete guidance for setup, architecture, testing, and advanced workflows.
+Welcome to the comprehensive documentation for **ans_dev_sandbox_playbook** — a production-ready Ansible development sandbox designed for testing the GitHub-hosted `McIndi/ans_dev_sandbox_role`. This wiki provides complete guidance for setup, architecture, testing, and advanced workflows.
 
 ---
 
@@ -79,7 +79,7 @@ Get up and running with three simple commands:
 
 ```bash
 # 1. Clone and navigate
-git clone https://github.com/briankearney/ans_dev_sandbox_playbook.git
+git clone https://github.com/McIndi/ans_dev_sandbox_playbook.git
 cd ans_dev_sandbox_playbook
 
 # 2. Activate environment (creates .venv, installs deps, writes .env)
@@ -287,9 +287,9 @@ python3 DECRYPT_VAULTED_ITEMS.py --file vars/secrets.yml --vault-id prod --decod
 ### Core Documentation
 | Document | Purpose | Location |
 |----------|---------|----------|
-| **README.md** | Project overview and quick start | [Root](https://github.com/briankearney/ans_dev_sandbox_playbook) |
-| **This Wiki** | Comprehensive documentation hub | [Wiki Home](https://github.com/briankearney/ans_dev_sandbox_playbook/wiki) |
-| **TROUBLESHOOTING.md** | Common issues and solutions | [docs/](https://github.com/briankearney/ans_dev_sandbox_playbook/blob/main/docs/TROUBLESHOOTING.md) |
+| **README.md** | Project overview and quick start | [Root](https://github.com/McIndi/ans_dev_sandbox_playbook) |
+| **This Wiki** | Comprehensive documentation hub | [Wiki Home](https://github.com/McIndi/ans_dev_sandbox_playbook/wiki) |
+| **TROUBLESHOOTING.md** | Common issues and solutions | [docs/](https://github.com/McIndi/ans_dev_sandbox_playbook/blob/main/docs/TROUBLESHOOTING.md) |
 
 ### Per-Directory READMEs
 | Directory | README Purpose |
@@ -325,7 +325,7 @@ This project **deliberately avoids `ansible.cfg`** for enterprise compliance:
 
 ### Getting Help
 1. Check [FAQ & Troubleshooting](./FAQ-and-Troubleshooting)
-2. Review [GitHub Issues](https://github.com/briankearney/ans_dev_sandbox_playbook/issues)
+2. Review [GitHub Issues](https://github.com/McIndi/ans_dev_sandbox_playbook/issues)
 3. Read per-directory README files
 4. Check Ansible and Molecule documentation
 
@@ -385,7 +385,7 @@ When reporting issues, include:
 
 **Last Updated:** December 23, 2025  
 **Version:** 2.0  
-**Maintainer:** Brian Kearney ([@briankearney](https://github.com/briankearney))
+**Maintainer:** Brian Kearney ([@McIndi](https://github.com/McIndi))
 
 
 |----------|-------|
